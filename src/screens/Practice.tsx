@@ -1,0 +1,211 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { Btn, Card, colors, Fi, Header, Page, SpeakBtn, styles } from '../components/ui';
+import type { Lang, Lesson } from '../content/types';
+import { track } from '../lib/analytics';
+import { buildSession, type Exercise } from '../lib/exercises';
+import { t } from '../lib/i18n';
+import { speakFi } from '../lib/speech';
+
+export function Practice({
+  lesson,
+  lang,
+  onBack,
+  onFinish,
+}: {
+  lesson: Lesson;
+  lang: Lang;
+  onBack: () => void;
+  onFinish: (correct: number, total: number) => void;
+}) {
+  const initial = useMemo(() => buildSession(lesson, lang), [lesson, lang]);
+  const [queue, setQueue] = useState<Exercise[]>(initial);
+  const [idx, setIdx] = useState(0);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [order, setOrder] = useState<number[]>([]);
+  const [checked, setChecked] = useState(false);
+  const [correctCount, setCorrectCount] = useState(0);
+  const [retried, setRetried] = useState<Set<Exercise>>(new Set());
+  const [finished, setFinished] = useState(false);
+
+  const ex = queue[idx];
+
+  useEffect(() => {
+    if (ex?.kind === 'listen') speakFi(ex.audio);
+  }, [ex]);
+
+  if (finished || !ex) {
+    return (
+      <>
+        <Header title={lesson.title[lang]} lang={lang} screen={`done:${lesson.id}`} />
+        <Page>
+          <Card style={{ alignItems: 'center' }}>
+            <Text style={{ fontSize: 48 }}>🎉</Text>
+            <Text style={styles.h1}>{t(lang, 'lessonDone')}</Text>
+            <Text style={styles.body}>
+              {correctCount} / {initial.length} {t(lang, 'score')}
+            </Text>
+            <Text style={styles.muted}>{t(lang, 'addedToReview')}</Text>
+          </Card>
+          <Btn label={t(lang, 'home')} onPress={() => onFinish(correctCount, initial.length)} />
+        </Page>
+      </>
+    );
+  }
+
+  const isOrder = ex.kind === 'order';
+  const userAnswer = isOrder ? order.map((i) => ex.tokens[i]).join(' ') : picked;
+  const rightAnswer = isOrder ? ex.answer.join(' ') : ex.answer;
+  const isCorrect = userAnswer === rightAnswer;
+  const canCheck = isOrder ? order.length === ex.tokens.length : picked !== null;
+
+  const check = () => {
+    setChecked(true);
+    const firstTry = !retried.has(ex);
+    if (isCorrect && firstTry) setCorrectCount((n) => n + 1);
+    if (!isCorrect && firstTry) {
+      // Ask the missed item again at the end of the session.
+      setQueue((q) => [...q, ex]);
+      setRetried((s) => new Set(s).add(ex));
+    }
+    track('exercise_answered', { lesson: lesson.id, kind: ex.kind, correct: isCorrect, retry: !firstTry });
+    if ('audio' in ex && ex.kind === 'order') speakFi(ex.audio);
+  };
+
+  const next = () => {
+    setPicked(null);
+    setOrder([]);
+    setChecked(false);
+    if (idx + 1 >= queue.length) setFinished(true);
+    else setIdx(idx + 1);
+  };
+
+  const progress = Math.min(idx / queue.length, 1);
+  const options = isOrder ? [] : ex.options;
+  const optionsAreFi = ex.kind !== 'meaning';
+
+  return (
+    <>
+      <Header title={lesson.title[lang]} onBack={onBack} lang={lang} screen={`practice:${lesson.id}:${ex.kind}`} />
+      <View style={{ height: 6, backgroundColor: colors.border }}>
+        <View style={{ height: 6, width: `${progress * 100}%`, backgroundColor: colors.primary }} />
+      </View>
+      <Page>
+        <Text style={styles.muted}>
+          {ex.kind === 'meaning' && t(lang, 'qMeaning')}
+          {ex.kind === 'reverse' && t(lang, 'qReverse')}
+          {ex.kind === 'listen' && t(lang, 'qListen')}
+          {ex.kind === 'gap' && t(lang, 'qGap')}
+          {ex.kind === 'order' && t(lang, 'qOrder')}
+        </Text>
+
+        <Card style={{ alignItems: 'center', paddingVertical: 24 }}>
+          {ex.kind === 'meaning' && (
+            <View style={styles.row}>
+              <SpeakBtn text={ex.prompt} />
+              <Fi style={styles.h1}>{ex.prompt}</Fi>
+            </View>
+          )}
+          {ex.kind === 'reverse' && <Text style={styles.h1}>{ex.prompt}</Text>}
+          {ex.kind === 'listen' && (
+            <Pressable onPress={() => speakFi(ex.audio)} style={{ alignItems: 'center' }}>
+              <Text style={{ fontSize: 56 }}>🔊</Text>
+              <Text style={styles.headerLink}>{t(lang, 'playAgain')}</Text>
+            </Pressable>
+          )}
+          {ex.kind === 'gap' && (
+            <>
+              <Fi style={[styles.h2, { textAlign: 'center' }]}>
+                {ex.before}
+                <Text style={{ color: colors.primary }}>{picked ?? '_____'}</Text>
+                {ex.after}
+              </Fi>
+              <Text style={styles.muted}>{ex.hint}</Text>
+            </>
+          )}
+          {ex.kind === 'order' && (
+            <>
+              <Text style={styles.body}>{ex.hint}</Text>
+              <Fi style={[styles.h2, { minHeight: 30, textAlign: 'center' }]}>
+                {order.map((i) => ex.tokens[i]).join(' ') || ' '}
+              </Fi>
+            </>
+          )}
+        </Card>
+
+        {!isOrder && (
+          <View style={{ gap: 10 }}>
+            {options.map((o) => {
+              const selected = picked === o;
+              const showGood = checked && o === rightAnswer;
+              const showBad = checked && selected && !isCorrect;
+              return (
+                <Pressable
+                  key={o}
+                  disabled={checked}
+                  onPress={() => setPicked(o)}
+                  style={[
+                    styles.card,
+                    { paddingVertical: 14 },
+                    selected && { borderColor: colors.primary, backgroundColor: colors.primarySoft },
+                    showGood && { borderColor: colors.good, backgroundColor: colors.goodSoft },
+                    showBad && { borderColor: colors.bad, backgroundColor: colors.badSoft },
+                  ]}
+                >
+                  {optionsAreFi ? (
+                    <Fi style={{ fontSize: 17 }}>{o}</Fi>
+                  ) : (
+                    <Text style={{ fontSize: 17, color: colors.text }}>{o}</Text>
+                  )}
+                </Pressable>
+              );
+            })}
+          </View>
+        )}
+
+        {isOrder && (
+          <>
+            <View style={[styles.row, { direction: 'ltr' }]}>
+              {ex.tokens.map((tok, i) => {
+                const used = order.includes(i);
+                return (
+                  <Pressable
+                    key={i}
+                    disabled={used || checked}
+                    onPress={() => setOrder([...order, i])}
+                    style={[styles.card, { paddingVertical: 10, paddingHorizontal: 14 }, used && { opacity: 0.3 }]}
+                  >
+                    <Fi style={{ fontSize: 17 }}>{tok}</Fi>
+                  </Pressable>
+                );
+              })}
+            </View>
+            {!checked && order.length > 0 && (
+              <Btn label={t(lang, 'clear')} kind="ghost" onPress={() => setOrder([])} />
+            )}
+          </>
+        )}
+
+        {checked && (
+          <Card
+            style={{
+              backgroundColor: isCorrect ? colors.goodSoft : colors.badSoft,
+              borderColor: isCorrect ? colors.good : colors.bad,
+            }}
+          >
+            <Text style={[styles.body, { fontWeight: '700', color: isCorrect ? colors.good : colors.bad }]}>
+              {isCorrect ? t(lang, 'correct') : t(lang, 'wrong')}
+            </Text>
+            {!isCorrect && (optionsAreFi || isOrder ? <Fi style={styles.body}>{rightAnswer}</Fi> : <Text style={styles.body}>{rightAnswer}</Text>)}
+          </Card>
+        )}
+
+        {checked ? (
+          <Btn label={t(lang, 'next')} onPress={next} />
+        ) : (
+          <Btn label={t(lang, 'check')} onPress={check} disabled={!canCheck} />
+        )}
+      </Page>
+    </>
+  );
+}
