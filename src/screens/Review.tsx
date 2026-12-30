@@ -8,9 +8,12 @@ import { track } from '../lib/analytics';
 import { t } from '../lib/i18n';
 import { dueKeys, Rating, type AppState } from '../lib/store';
 
-const findWord = (key: string) => {
+const findCard = (state: AppState, key: string, lang: Lang): { fi: string; tr: string } | undefined => {
+  const custom = state.customCards[key];
+  if (custom) return custom;
   const [lessonId, wordId] = key.split('/');
-  return lessonById(lessonId)?.words.find((w) => w.id === wordId);
+  const w = lessonById(lessonId)?.words.find((x) => x.id === wordId);
+  return w ? { fi: w.fi, tr: w.tr[lang] } : undefined;
 };
 
 export function Review({
@@ -30,7 +33,7 @@ export function Review({
   const [shown, setShown] = useState(false);
 
   const key = keys[i];
-  const word = key ? findWord(key) : undefined;
+  const word = key ? findCard(state, key, lang) : undefined;
 
   if (!key || !word) {
     return (
@@ -63,7 +66,7 @@ export function Review({
             <SpeakBtn text={word.fi} />
             <Fi style={styles.h1}>{word.fi}</Fi>
           </View>
-          {shown && <Text style={[styles.h2, { color: colors.muted }]}>{word.tr[lang]}</Text>}
+          {shown && <Text style={[styles.h2, { color: colors.muted }]}>{word.tr}</Text>}
         </Card>
         {!shown ? (
           <Btn label={t(lang, 'showAnswer')} onPress={() => setShown(true)} />

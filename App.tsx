@@ -7,6 +7,7 @@ import type { Lang } from './src/content/types';
 import { identify, track } from './src/lib/analytics';
 import { t } from './src/lib/i18n';
 import {
+  addAiCards,
   addCards,
   loadState,
   markActive,
@@ -19,12 +20,17 @@ import { Home } from './src/screens/Home';
 import { LessonIntro } from './src/screens/LessonIntro';
 import { Practice } from './src/screens/Practice';
 import { Review } from './src/screens/Review';
+import { Roleplay } from './src/screens/Roleplay';
+import { ScenarioScreen } from './src/screens/Scenario';
+import { scenarioById } from './src/content/scenarios';
 
 type Route =
   | { name: 'home' }
   | { name: 'lesson'; id: string }
   | { name: 'practice'; id: string }
-  | { name: 'review' };
+  | { name: 'review' }
+  | { name: 'scenario'; sid: string }
+  | { name: 'roleplay'; sid: string };
 
 export default function App() {
   const [state, setState] = useState<AppState | null>(null);
@@ -75,9 +81,39 @@ export default function App() {
 
   const lang: Lang = state.lang;
   const lesson = 'id' in route ? lessonById(route.id) : undefined;
+  const scenario = 'sid' in route ? scenarioById(route.sid) : undefined;
 
   let screen;
-  if (route.name === 'lesson' && lesson) {
+  if (route.name === 'scenario' && scenario) {
+    screen = (
+      <ScenarioScreen
+        scenario={scenario}
+        state={state}
+        lang={lang}
+        onBack={() => setRoute({ name: 'home' })}
+        onLesson={() => {
+          track('lesson_opened', { lesson: scenario.lessonId, from: 'scenario' });
+          setRoute({ name: 'lesson', id: scenario.lessonId });
+        }}
+        onTalk={() => setRoute({ name: 'roleplay', sid: scenario.id })}
+        onMission={(level) => {
+          track('mission_done', { scenario: scenario.id, level });
+          update((s) => markActive({ ...s, missionsDone: [...s.missionsDone, `${scenario.id}/${level}`] }));
+        }}
+      />
+    );
+  } else if (route.name === 'roleplay' && scenario) {
+    screen = (
+      <Roleplay
+        key={scenario.id}
+        scenario={scenario}
+        lang={lang}
+        weakWords={state.weakWords[scenario.id] ?? []}
+        onBack={() => setRoute({ name: 'scenario', sid: scenario.id })}
+        onFinish={(cards, weak) => update((s) => markActive(addAiCards(s, scenario.id, cards, weak)))}
+      />
+    );
+  } else if (route.name === 'lesson' && lesson) {
     screen = (
       <LessonIntro
         lesson={lesson}
@@ -137,6 +173,10 @@ export default function App() {
           setRoute({ name: 'review' });
         }}
         onSetLang={(l) => update((s) => ({ ...s, lang: l }))}
+        onOpenScenario={(sid) => {
+          track('scenario_opened', { scenario: sid });
+          setRoute({ name: 'scenario', sid });
+        }}
       />
     );
   }

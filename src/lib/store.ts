@@ -12,6 +12,14 @@ export type AppState = {
   completedLessons: string[];
   srs: Record<string, Card>;
   activeDays: string[];
+  /** Flashcards made from AI conversations, keyed "ai/<fi>". */
+  customCards: Record<string, { fi: string; tr: string }>;
+  /** Per scenario: words the learner got wrong or did not know, for the next visit. */
+  weakWords: Record<string, string[]>;
+  /** Missions marked as done, "<scenarioId>/<level>". */
+  missionsDone: string[];
+  /** Finished AI conversations per scenario. */
+  talks: Record<string, number>;
 };
 
 const scheduler = fsrs({ enable_fuzz: true });
@@ -25,6 +33,10 @@ export const initialState = (): AppState => ({
   completedLessons: [],
   srs: {},
   activeDays: [],
+  customCards: {},
+  weakWords: {},
+  missionsDone: [],
+  talks: {},
 });
 
 const reviveCard = (c: Card): Card => ({
@@ -94,4 +106,27 @@ export function streak(s: AppState): number {
     d.setDate(d.getDate() - 1);
   }
   return n;
+}
+
+export const aiCardKey = (fi: string) => 'ai/' + fi.trim().toLowerCase();
+
+/** Adds flashcards from a conversation and remembers weak words for the scenario. */
+export function addAiCards(
+  s: AppState,
+  scenarioId: string,
+  cards: { fi: string; tr: string }[],
+  weak: string[],
+): AppState {
+  const customCards = { ...s.customCards };
+  const keys: string[] = [];
+  for (const c of cards) {
+    if (!c.fi.trim()) continue;
+    const k = aiCardKey(c.fi);
+    customCards[k] = { fi: c.fi.trim(), tr: c.tr };
+    keys.push(k);
+  }
+  const prevWeak = s.weakWords[scenarioId] ?? [];
+  const weakWords = { ...s.weakWords, [scenarioId]: Array.from(new Set([...weak, ...prevWeak])).slice(0, 12) };
+  const talks = { ...s.talks, [scenarioId]: (s.talks[scenarioId] ?? 0) + 1 };
+  return addCards({ ...s, customCards, weakWords, talks }, keys);
 }

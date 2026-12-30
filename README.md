@@ -22,3 +22,13 @@ Import the repository in Vercel. `vercel.json` sets the build command and the `d
 
 ## Content
 All Finnish lines and translations must be reviewed by a fluent speaker before going to testers.
+
+## AI conversation (Life-in-Finland simulator)
+
+Each situation in `src/content/scenarios.ts` has a short lesson, an AI role-play and real-world missions.
+The role-play calls the Vercel serverless function `api/roleplay.ts`, which uses the Claude API.
+
+Setup on Vercel: Project → Settings → Environment Variables → add `ANTHROPIC_API_KEY`
+(create a key at https://platform.claude.com). Optional: `ANTHROPIC_MODEL` to change the model
+(default `claude-opus-5-6`). Without a key the rest of the app works and the conversation screen
+says that AI is not switched on yet.

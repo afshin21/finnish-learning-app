@@ -142,6 +142,63 @@ export const lessons: Lesson[] = [
       { sentenceId: 's7', answer: 'Missä', distractors: ['Mistä', 'Mikä', 'Paljonko'] },
     ],
   },
+  {
+    id: 'a1-03-pharmacy',
+    level: 'A1',
+    titleFi: 'Apteekissa',
+    title: { fa: 'در داروخانه', en: 'At the pharmacy' },
+    goal: {
+      fa: 'بگویید چه مشکلی دارید، دارو بخواهید و بپرسید روزی چند بار باید مصرف کنید.',
+      en: 'Say what is wrong, ask for medicine and ask how often to take it.',
+    },
+    words: [
+      { id: 'apteekki', fi: 'apteekki', tr: { fa: 'داروخانه', en: 'pharmacy' }, pos: 'noun' },
+      { id: 'laake', fi: 'lääke', tr: { fa: 'دارو', en: 'medicine' }, pos: 'noun' },
+      { id: 'kipulaake', fi: 'kipulääke', tr: { fa: 'مسکن', en: 'painkiller' }, pos: 'noun' },
+      { id: 'resepti', fi: 'resepti', tr: { fa: 'نسخه‌ی پزشک', en: 'prescription' }, pos: 'noun' },
+      { id: 'tabletti', fi: 'tabletti', tr: { fa: 'قرص', en: 'tablet' }, pos: 'noun' },
+      { id: 'paansarky', fi: 'päänsärky', tr: { fa: 'سردرد', en: 'headache' }, pos: 'noun' },
+      { id: 'kuume', fi: 'kuume', tr: { fa: 'تب', en: 'fever' }, pos: 'noun' },
+      { id: 'yska', fi: 'yskä', tr: { fa: 'سرفه', en: 'cough' }, pos: 'noun' },
+      { id: 'flunssa', fi: 'flunssa', tr: { fa: 'سرماخوردگی', en: 'a cold, flu' }, pos: 'noun' },
+      { id: 'allergia', fi: 'allergia', tr: { fa: 'حساسیت', en: 'allergy' }, pos: 'noun' },
+      { id: 'tarvita', fi: 'tarvita', tr: { fa: 'لازم داشتن', en: 'to need' }, pos: 'verb' },
+      { id: 'ottaa', fi: 'ottaa', tr: { fa: 'برداشتن، مصرف کردن', en: 'to take' }, pos: 'verb' },
+      { id: 'paivassa', fi: 'päivässä', tr: { fa: 'در روز', en: 'per day' }, pos: 'phrase' },
+      { id: 'kertaa', fi: 'kertaa', tr: { fa: 'بار، دفعه', en: 'times' }, pos: 'phrase' },
+    ],
+    sentences: [
+      { id: 's1', fi: 'Minulla on päänsärky.', tr: { fa: 'سرم درد می‌کند.', en: 'I have a headache.' }, spoken: 'Mul on päänsärky.' },
+      { id: 's2', fi: 'Tarvitsen kipulääkettä.', tr: { fa: 'مسکن لازم دارم.', en: 'I need a painkiller.' }, spoken: 'Mä tarviin kipulääkettä.' },
+      { id: 's3', fi: 'Onko sinulla resepti?', tr: { fa: 'نسخه داری؟', en: 'Do you have a prescription?' }, spoken: 'Onks sul reseptii?' },
+      { id: 's4', fi: 'Ei, minulla ei ole reseptiä.', tr: { fa: 'نه، نسخه ندارم.', en: "No, I don't have a prescription." }, spoken: 'Ei, mul ei oo reseptii.' },
+      { id: 's5', fi: 'Onko sinulla allergioita?', tr: { fa: 'به چیزی حساسیت داری؟', en: 'Do you have any allergies?' }, spoken: 'Onks sul allergioita?' },
+      { id: 's6', fi: 'Kuinka monta kertaa päivässä?', tr: { fa: 'روزی چند بار؟', en: 'How many times a day?' } },
+      { id: 's7', fi: 'Ota yksi tabletti kolme kertaa päivässä.', tr: { fa: 'روزی سه بار یک قرص بخور.', en: 'Take one tablet three times a day.' } },
+      { id: 's8', fi: 'Lapsellani on kuumetta.', tr: { fa: 'بچه‌ام تب دارد.', en: 'My child has a fever.' }, spoken: 'Mun lapsel on kuumetta.' },
+    ],
+    grammar: [
+      {
+        title: { fa: '«دارم» در فنلاندی: minulla on', en: '"I have" in Finnish: minulla on' },
+        body: {
+          fa: 'فنلاندی فعل «داشتن» ندارد. به‌جایش می‌گوید «پیش من هست»: Minulla on päänsärky یعنی سردرد دارم. منفی‌اش Minulla ei ole است. در گفتار روزمره minulla کوتاه می‌شود و mul می‌شود.',
+          en: 'Finnish has no verb "to have". It says "at me is": Minulla on päänsärky means I have a headache. The negative is Minulla ei ole. In everyday speech minulla becomes mul.',
+        },
+        table: [
+          { fi: 'minulla on', tr: { fa: 'من دارم', en: 'I have' } },
+          { fi: 'sinulla on', tr: { fa: 'تو داری', en: 'you have' } },
+          { fi: 'hänellä on', tr: { fa: 'او دارد', en: 'he/she has' } },
+          { fi: 'minulla ei ole', tr: { fa: 'من ندارم', en: "I don't have" } },
+        ],
+      },
+    ],
+    gaps: [
+      { sentenceId: 's1', answer: 'Minulla', distractors: ['Minä', 'Minun', 'Minusta'] },
+      { sentenceId: 's2', answer: 'Tarvitsen', distractors: ['Tarvita', 'Tarvitset', 'Tarvitsee'] },
+      { sentenceId: 's6', answer: 'päivässä', distractors: ['päivä', 'päivää', 'päivästä'] },
+      { sentenceId: 's4', answer: 'ole', distractors: ['on', 'olen', 'ovat'] },
+    ],
+  },
 ];
 
 export const lessonById = (id: string) => lessons.find((l) => l.id === id);
