@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { Btn, Card, colors, Fi, Header, Page, SpeakBtn, styles } from '../components/ui';
+import { Btn, Card, colors, Fi, fonts, Header, Page, SpeakBtn, styles } from '../components/ui';
 import type { Lang, Lesson } from '../content/types';
 import { track } from '../lib/analytics';
 import { buildSession, type Exercise } from '../lib/exercises';
@@ -117,7 +117,7 @@ export function Practice({
             <>
               <Fi style={[styles.h2, { textAlign: 'center' }]}>
                 {ex.before}
-                <Text style={{ color: colors.primary }}>{picked ?? '_____'}</Text>
+                <Text style={{ color: colors.primary, fontFamily: fonts.regular }}>{picked ?? '_____'}</Text>
                 {ex.after}
               </Fi>
               <Text style={styles.muted}>{ex.hint}</Text>
@@ -155,7 +155,7 @@ export function Practice({
                   {optionsAreFi ? (
                     <Fi style={{ fontSize: 17 }}>{o}</Fi>
                   ) : (
-                    <Text style={{ fontSize: 17, color: colors.text }}>{o}</Text>
+                    <Text style={{ fontSize: 17, color: colors.text, fontFamily: fonts.regular }}>{o}</Text>
                   )}
                 </Pressable>
               );

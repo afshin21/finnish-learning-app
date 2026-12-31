@@ -1,3 +1,4 @@
+import { Vazirmatn_400Regular, Vazirmatn_700Bold, useFonts } from '@expo-google-fonts/vazirmatn';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Platform, SafeAreaView, Text, View } from 'react-native';
@@ -35,6 +36,8 @@ type Route =
 export default function App() {
   const [state, setState] = useState<AppState | null>(null);
   const [route, setRoute] = useState<Route>({ name: 'home' });
+  // If the font fails to load, the app falls back to the system font.
+  const [fontsLoaded, fontError] = useFonts({ Vazirmatn_400Regular, Vazirmatn_700Bold });
 
   useEffect(() => {
     loadState().then((s) => {
@@ -56,7 +59,7 @@ export default function App() {
     }
   }, [state?.lang]);
 
-  if (!state) {
+  if (!state || (!fontsLoaded && !fontError)) {
     return (
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <ActivityIndicator />

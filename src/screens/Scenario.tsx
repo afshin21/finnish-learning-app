@@ -60,7 +60,7 @@ export function ScenarioScreen({
         <Card style={lessonDone ? { borderColor: colors.good } : undefined}>
           <View style={[styles.row, { justifyContent: 'space-between' }]}>
             <Text style={styles.h2}>{L.step1[lang]}</Text>
-            {lessonDone && <Text style={{ color: colors.good }}>✓ {L.done[lang]}</Text>}
+            {lessonDone && <Text style={[styles.muted, { color: colors.good }]}>✓ {L.done[lang]}</Text>}
           </View>
           <Text style={styles.body}>{L.step1Body[lang]}</Text>
           {lesson && <Btn label={L.openLesson[lang]} kind={lessonDone ? 'secondary' : 'primary'} onPress={onLesson} />}
@@ -69,7 +69,7 @@ export function ScenarioScreen({
         <Card style={talks > 0 ? { borderColor: colors.good } : undefined}>
           <View style={[styles.row, { justifyContent: 'space-between' }]}>
             <Text style={styles.h2}>{L.step2[lang]}</Text>
-            {talks > 0 && <Text style={{ color: colors.good }}>✓ ×{talks}</Text>}
+            {talks > 0 && <Text style={[styles.muted, { color: colors.good }]}>✓ ×{talks}</Text>}
           </View>
           <Text style={styles.body}>{fill(L.step2Body[lang])}</Text>
           <Text style={[styles.body, { fontWeight: '600' }]}>

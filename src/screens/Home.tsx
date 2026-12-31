@@ -50,7 +50,7 @@ export function Home({
             <Card style={{ borderColor: colors.primary, borderWidth: 2 }}>
               <View style={[styles.row, { justifyContent: 'space-between' }]}>
                 <Text style={styles.muted}>A1 · {lang === 'fa' ? 'درس + گفت‌وگو با هوش مصنوعی + مأموریت' : 'lesson + AI conversation + mission'}</Text>
-                {(state.talks[sc.id] ?? 0) > 0 && <Text style={{ color: colors.good }}>✓</Text>}
+                {(state.talks[sc.id] ?? 0) > 0 && <Text style={[styles.muted, { color: colors.good }]}>✓</Text>}
               </View>
               <Text style={styles.h2}>
                 {sc.emoji} {sc.title[lang]}
@@ -72,7 +72,7 @@ export function Home({
                   <Text style={styles.muted}>
                     {l.level} · {i + 1}
                   </Text>
-                  {done && <Text style={{ color: colors.good }}>✓ {t(lang, 'completed')}</Text>}
+                  {done && <Text style={[styles.muted, { color: colors.good }]}>✓ {t(lang, 'completed')}</Text>}
                 </View>
                 <Text style={styles.h2}>{l.title[lang]}</Text>
                 <Fi style={styles.muted}>{l.titleFi}</Fi>

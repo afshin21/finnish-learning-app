@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View, type ScrollViewInstance } from 'react-native';
-import { Btn, Card, colors, Fi, Header, SpeakBtn, styles } from '../components/ui';
+import { Btn, Card, colors, Fi, fonts, Header, SpeakBtn, styles } from '../components/ui';
 import type { Scenario } from '../content/scenarios';
 import type { Lang } from '../content/types';
 import { AiError, chat, howToSay, type ChatReply, type Pair, type SayReply, type Turn } from '../lib/ai';
@@ -323,7 +323,7 @@ export function Roleplay({
         )}
         <View style={[styles.row, { flexWrap: 'nowrap' }]}>
           <Pressable onPress={() => setHelpOpen((o) => !o)} hitSlop={6}>
-            <Text style={{ fontSize: 13, color: colors.primary }}>{L.howToSay[lang]}</Text>
+            <Text style={{ fontSize: 13, color: colors.primary, fontFamily: fonts.regular }}>{L.howToSay[lang]}</Text>
           </Pressable>
           {listening && <Text style={[styles.muted, { color: colors.bad }]}>● {L.listening[lang]}</Text>}
         </View>
@@ -380,6 +380,7 @@ const field = {
   paddingHorizontal: 12,
   paddingVertical: 10,
   fontSize: 16,
+  fontFamily: fonts.regular,
   backgroundColor: '#fff',
 } as const;
 const micBtn = {

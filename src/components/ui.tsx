@@ -16,6 +16,9 @@ import { sendFeedback } from '../lib/analytics';
 import { t } from '../lib/i18n';
 import { speakFi } from '../lib/speech';
 
+/** Vazirmatn (SIL Open Font License): Persian UI font that also covers Finnish letters (ä, ö). */
+export const fonts = { regular: 'Vazirmatn_400Regular', bold: 'Vazirmatn_700Bold' };
+
 export const colors = {
   bg: '#F6F8FB',
   card: '#FFFFFF',
@@ -186,14 +189,14 @@ export function FeedbackButton({ lang, screen }: { lang: Lang; screen: string })
 
 export const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 48, gap: 14, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  fi: { writingDirection: 'ltr', color: colors.text },
-  h1: { fontSize: 26, fontWeight: '700', color: colors.text },
-  h2: { fontSize: 19, fontWeight: '700', color: colors.text },
-  body: { fontSize: 16, lineHeight: 26, color: colors.text, textAlign: 'auto' },
-  muted: { fontSize: 14, color: colors.muted },
+  fi: { writingDirection: 'ltr', color: colors.text, fontFamily: fonts.regular },
+  h1: { fontSize: 26, fontWeight: '700', fontFamily: fonts.bold, color: colors.text },
+  h2: { fontSize: 19, fontWeight: '700', fontFamily: fonts.bold, color: colors.text },
+  body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 26, color: colors.text, textAlign: 'auto' },
+  muted: { fontFamily: fonts.regular, fontSize: 14, color: colors.muted },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
   btn: { paddingVertical: 14, paddingHorizontal: 20, borderRadius: 12, alignItems: 'center' },
-  btnText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  btnText: { color: '#fff', fontSize: 16, fontWeight: '700', fontFamily: fonts.bold },
   speak: { padding: 4 },
   card: {
     backgroundColor: colors.card,
@@ -214,8 +217,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.card,
     gap: 8,
   },
-  headerTitle: { fontSize: 17, fontWeight: '700', color: colors.text, flexShrink: 1 },
-  headerLink: { fontSize: 15, color: colors.primary },
+  headerTitle: { fontSize: 17, fontWeight: '700', fontFamily: fonts.bold, color: colors.text, flexShrink: 1 },
+  headerLink: { fontFamily: fonts.regular, fontSize: 15, color: colors.primary },
   modalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'center', padding: 20 },
   modal: { backgroundColor: colors.card, borderRadius: 16, padding: 20, gap: 14, maxWidth: 520, width: '100%', alignSelf: 'center' },
   input: {
@@ -225,6 +228,7 @@ export const styles = StyleSheet.create({
     padding: 12,
     minHeight: 110,
     fontSize: 16,
+    fontFamily: fonts.regular,
     textAlignVertical: 'top',
   },
 });
