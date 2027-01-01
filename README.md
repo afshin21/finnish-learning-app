@@ -32,3 +32,21 @@ Setup on Vercel: Project → Settings → Environment Variables → add `ANTHROP
 (create a key at https://platform.claude.com). Optional: `ANTHROPIC_MODEL` to change the model
 (default `claude-opus-5-6`). Without a key the rest of the app works and the conversation screen
 says that AI is not switched on yet.
+
+## Lesson content (Google Sheet is the source)
+
+All lesson content lives in the `lessons` tab of the project Google Sheet (one row per item:
+lesson title, goal, word, sentence, grammar note, grammar table row, gap exercise). The `guide`
+tab explains every column. The `words` and `spoken` tabs get an automatic `lessons` column that
+shows where each word is used, and `lessons!in_words` flags lesson words missing from `words`.
+
+To update the app after editing the sheet:
+
+1. In the sheet, open the `lessons` tab and use File > Download > CSV.
+2. Replace `content/lessons.csv` with the downloaded file.
+3. Run `npm run build:content`. It checks the rows (unknown kinds, gap answers that are not in
+   their sentence, missing titles) and writes `src/content/lessons.generated.ts`.
+4. Commit both files.
+
+`npm run check:content` fails if the generated file is out of date. Never edit
+`lessons.generated.ts` by hand.
