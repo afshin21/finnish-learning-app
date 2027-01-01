@@ -35,9 +35,11 @@ export const levels: Level[] = [
     title: { fa: 'سطح A1.2 · زندگی روزمره', en: 'Level A1.2 · Everyday life' },
     units: [
       { id: 'u7', emoji: '☕', titleFi: 'Kahvilassa', title: { fa: 'غذا و کافه', en: 'Food and café' }, lessonIds: [], comingSoon: true },
-      { id: 'u8', emoji: '🚌', titleFi: 'Liikenne', title: { fa: 'حمل‌ونقل و HSL', en: 'Transport and HSL' }, lessonIds: [], comingSoon: true },
+      { id: 'u8', emoji: '🚌', titleFi: 'Liikenne', title: { fa: 'حمل‌ونقل و شهر', en: 'Transport and the city' }, lessonIds: [], comingSoon: true },
       { id: 'u9', emoji: '💊', titleFi: 'Terveys', title: { fa: 'بدن و سلامت', en: 'Body and health' }, lessonIds: ['a1-03-pharmacy'], scenarioId: 'pharmacy' },
-      { id: 'u10', emoji: '💼', titleFi: 'Työ', title: { fa: 'کار', en: 'Work' }, lessonIds: [], comingSoon: true },
+      { id: 'u10', emoji: '💼', titleFi: 'Työ ja opiskelu', title: { fa: 'کار و تحصیل', en: 'Work and study' }, lessonIds: [], comingSoon: true },
+      { id: 'u11', emoji: '🧥', titleFi: 'Sää ja vaatteet', title: { fa: 'آب‌وهوا و لباس', en: 'Weather and clothes' }, lessonIds: [], comingSoon: true },
+      { id: 'u12', emoji: '🎉', titleFi: 'Vapaa-aika', title: { fa: 'اوقات فراغت و جشن‌ها', en: 'Free time and celebrations' }, lessonIds: [], comingSoon: true },
     ],
   },
 ];
