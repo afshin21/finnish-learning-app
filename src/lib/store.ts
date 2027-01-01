@@ -6,6 +6,15 @@ const KEY = 'fla-state-v1';
 
 export type SrsItem = { wordKey: string; card: Card };
 
+/** Answers from the onboarding questions. */
+export type Profile = {
+  level: string;
+  stay: string | null;
+  goals: string[];
+  dailyMinutes: number;
+  practiceTime: string | null;
+};
+
 export type AppState = {
   lang: Lang | null;
   userId: string;
@@ -22,6 +31,10 @@ export type AppState = {
   talks: Record<string, number>;
   /** Units opened early with "I already know this". */
   unlockedUnits: string[];
+  /** Set when the onboarding questions are answered. */
+  profile: Profile | null;
+  /** True once the learner has seen the account step (signed in or chose "later"). */
+  accountPrompted: boolean;
 };
 
 const scheduler = fsrs({ enable_fuzz: true });
@@ -40,6 +53,8 @@ export const initialState = (): AppState => ({
   missionsDone: [],
   talks: {},
   unlockedUnits: [],
+  profile: null,
+  accountPrompted: false,
 });
 
 const reviveCard = (c: Card): Card => ({
@@ -47,6 +62,13 @@ const reviveCard = (c: Card): Card => ({
   due: new Date(c.due),
   last_review: c.last_review ? new Date(c.last_review) : undefined,
 });
+
+/** Rebuilds a state from JSON (local storage or the account backup). */
+export function reviveState(parsed: Partial<AppState>): AppState {
+  const srs: Record<string, Card> = {};
+  for (const [k, c] of Object.entries(parsed.srs ?? {})) srs[k] = reviveCard(c);
+  return { ...initialState(), ...parsed, srs } as AppState;
+}
 
 export async function loadState(): Promise<AppState> {
   try {

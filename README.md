@@ -50,3 +50,21 @@ To update the app after editing the sheet:
 
 `npm run check:content` fails if the generated file is out of date. Never edit
 `lessons.generated.ts` by hand.
+
+## Onboarding and accounts
+
+New learners answer a few questions first (`src/screens/Onboarding.tsx`): level, time in Finland,
+reasons, daily minutes and best practice time. Answers are stored in `state.profile` and sent as
+`onboarding_*` analytics events.
+
+Accounts are optional and use Supabase Auth (`src/lib/auth.ts`, `src/screens/Account.tsx`).
+They stay hidden until these Vercel env vars are set:
+
+- `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`: from Supabase > Project settings > API.
+- Email sign-in works with a 6-digit code. In Supabase > Authentication > Email templates > Magic link,
+  include `{{ .Token }}` in the template so the email shows the code.
+- Google: enable the Google provider in Supabase and add the site URL to Authentication > URL configuration.
+- Phone: needs an SMS provider (e.g. Twilio) in Supabase; then set `EXPO_PUBLIC_AUTH_PHONE=1`.
+
+Run `supabase/schema.sql` once in the Supabase SQL editor. It creates the `learners` table that
+backs up each learner's progress and onboarding answers.

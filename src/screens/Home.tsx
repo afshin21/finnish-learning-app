@@ -14,6 +14,9 @@ const L = {
   skip: { fa: 'این فصل را بلدم، باز کن', en: 'I know this, unlock it' },
   soon: { fa: 'به‌زودی', en: 'Coming soon' },
   continue: { fa: 'ادامه', en: 'Continue' },
+  save: { fa: 'حسابت را بساز تا پیشرفتت ذخیره شود', en: 'Create an account to save your progress' },
+  goal: { fa: 'هدف روزانه', en: 'Daily goal' },
+  min: { fa: 'دقیقه', en: 'min' },
   learnedHint: {
     fa: 'لغتی «تثبیت‌شده» است که مرور نشان بدهد دست‌کم سه هفته در یادت می‌ماند.',
     en: 'A word counts as learned once your reviews show you will remember it for at least three weeks.',
@@ -26,12 +29,14 @@ export function Home({
   onReview,
   onSetLang,
   onUnlock,
+  onAccount,
 }: {
   state: AppState;
   onOpenUnit: (id: string) => void;
   onReview: () => void;
   onSetLang: (l: Lang) => void;
   onUnlock: (id: string) => void;
+  onAccount?: () => void;
 }) {
   const lang = state.lang ?? 'fa';
   const due = dueKeys(state).length;
@@ -104,11 +109,20 @@ export function Home({
         <View style={[styles.row, { justifyContent: 'space-between' }]}>
           <Text style={styles.muted}>
             {t(lang, 'pilot')} · 🔥 {days} {t(lang, 'streak')}
+            {state.profile ? ` · 🎯 ${L.goal[lang]} ${state.profile.dailyMinutes.toLocaleString(lang === 'fa' ? 'fa-IR' : 'en')} ${L.min[lang]}` : ''}
           </Text>
           <Pressable onPress={() => onSetLang(lang === 'fa' ? 'en' : 'fa')} hitSlop={8}>
             <Text style={styles.headerLink}>{lang === 'fa' ? 'English' : 'فارسی'}</Text>
           </Pressable>
         </View>
+
+        {onAccount && (
+          <Pressable onPress={onAccount}>
+            <Card style={{ borderColor: colors.primary, backgroundColor: colors.primarySoft }}>
+              <Text style={[styles.body, { color: colors.primary }]}>💾 {L.save[lang]}</Text>
+            </Card>
+          </Pressable>
+        )}
 
         <Card>
           <View style={[styles.row, { justifyContent: 'space-around' }]}>

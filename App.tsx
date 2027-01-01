@@ -1,16 +1,21 @@
 import { Vazirmatn_400Regular, Vazirmatn_700Bold, useFonts } from '@expo-google-fonts/vazirmatn';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { Session } from '@supabase/supabase-js';
 import { ActivityIndicator, Platform, SafeAreaView, Text, View } from 'react-native';
 import { Btn, colors, styles } from './src/components/ui';
 import { lessonById } from './src/content/lessons';
 import type { Lang } from './src/content/types';
 import { identify, track } from './src/lib/analytics';
+import { authEnabled, currentSession, onAuthChange, pullState, pushState } from './src/lib/auth';
+import { Account } from './src/screens/Account';
+import { Onboarding } from './src/screens/Onboarding';
 import { t } from './src/lib/i18n';
 import {
   addAiCards,
   addCards,
   loadState,
+  reviveState,
   markActive,
   rate,
   saveState,
@@ -32,6 +37,7 @@ type Route =
   | { name: 'lesson'; id: string }
   | { name: 'practice'; id: string }
   | { name: 'review' }
+  | { name: 'account' }
   | { name: 'unit'; uid: string }
   | { name: 'scenario'; sid: string }
   | { name: 'roleplay'; sid: string };
@@ -50,9 +56,36 @@ export default function App() {
     });
   }, []);
 
+  // Accounts (optional): keep the session, restore a backup on sign-in, back up progress.
+  const [session, setSession] = useState<Session | null>(null);
+  const restored = useRef<string | null>(null);
   useEffect(() => {
-    if (state) saveState(state);
-  }, [state]);
+    if (!authEnabled) return;
+    currentSession().then(setSession);
+    return onAuthChange(setSession);
+  }, []);
+  useEffect(() => {
+    const uid = session?.user.id;
+    if (!uid || !state || restored.current === uid) return;
+    restored.current = uid;
+    identify(uid);
+    pullState<AppState>(uid).then((remote) => {
+      // Take the backup when it has more progress than this device.
+      if (remote && (remote.completedLessons?.length ?? 0) > state.completedLessons.length) {
+        setState((s) => (s ? { ...reviveState(remote), lang: s.lang, userId: s.userId, accountPrompted: true } : s));
+      }
+      setState((s) => (s ? { ...s, accountPrompted: true } : s));
+    });
+  }, [session, state]);
+
+  useEffect(() => {
+    if (!state) return;
+    saveState(state);
+    const uid = session?.user.id;
+    if (!uid || restored.current !== uid) return;
+    const t = setTimeout(() => pushState(uid, state, state.profile), 1500);
+    return () => clearTimeout(t);
+  }, [state, session]);
 
   useEffect(() => {
     if (Platform.OS === 'web' && typeof document !== 'undefined' && state?.lang) {
@@ -86,6 +119,31 @@ export default function App() {
   }
 
   const lang: Lang = state.lang;
+  const shell = (child: React.ReactNode) => (
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg, direction: lang === 'fa' ? 'rtl' : 'ltr' }}>
+      <StatusBar style="dark" />
+      {child}
+    </SafeAreaView>
+  );
+
+  if (!state.profile) {
+    return shell(
+      <Onboarding
+        lang={lang}
+        onDone={(profile, unlock) =>
+          update((s) => ({ ...s, profile, unlockedUnits: Array.from(new Set([...s.unlockedUnits, ...unlock])) }))
+        }
+      />,
+    );
+  }
+
+  if ((authEnabled && !state.accountPrompted && !session) || route.name === 'account') {
+    const close = () => {
+      update((s) => ({ ...s, accountPrompted: true }));
+      setRoute({ name: 'home' });
+    };
+    return shell(<Account lang={lang} onDone={close} onLater={close} />);
+  }
   const lesson = 'id' in route ? lessonById(route.id) : undefined;
   const scenario = 'sid' in route ? scenarioById(route.sid) : undefined;
   const unit = 'uid' in route ? unitById(route.uid) : undefined;
@@ -209,6 +267,7 @@ export default function App() {
           setRoute({ name: 'review' });
         }}
         onSetLang={(l) => update((s) => ({ ...s, lang: l }))}
+        onAccount={authEnabled && !session ? () => setRoute({ name: 'account' }) : undefined}
       />
     );
   }
