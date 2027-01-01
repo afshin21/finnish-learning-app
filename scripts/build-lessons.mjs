@@ -69,7 +69,12 @@ rows.forEach((raw, n) => {
       const answer = get('fi');
       if (!s) bad(`gap points to unknown sentence "${item}"`);
       else if (!s.fi.includes(answer)) bad(`answer "${answer}" is not in sentence "${s.fi}"`);
-      l.gaps.push({ sentenceId: item, answer, distractors: get('extra').split('|').map((d) => d.trim()).filter(Boolean) });
+      l.gaps.push({
+        sentenceId: item,
+        answer,
+        distractors: get('extra').split('|').map((d) => d.trim()).filter(Boolean),
+        ...(tr.fa || tr.en ? { explain: tr } : {}),
+      });
       break;
     }
     default: bad(`unknown kind "${kind}"`);

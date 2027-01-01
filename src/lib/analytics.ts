@@ -39,14 +39,20 @@ export async function sendFeedback(payload: {
   text: string;
   rating?: number;
   lang: string;
+  /** 'feedback' (general) or 'report' (a problem in one exercise). */
+  kind?: 'feedback' | 'report';
+  /** For reports: which exercise it was and what the learner answered. */
+  context?: Record<string, unknown>;
 }): Promise<void> {
-  track('feedback_sent', { screen: payload.screen, rating: payload.rating });
+  track(payload.kind === 'report' ? 'exercise_reported' : 'feedback_sent', { screen: payload.screen, rating: payload.rating });
   const body = { ...payload, user_id: distinctId, created_at: new Date().toISOString() };
   if (!FEEDBACK_URL) {
     console.log('[feedback]', body);
     return;
   }
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  // A Google Apps Script web app cannot answer a CORS preflight, so send it as plain text.
+  const isAppsScript = FEEDBACK_URL.includes('script.google.com');
+  const headers: Record<string, string> = { 'Content-Type': isAppsScript ? 'text/plain;charset=utf-8' : 'application/json' };
   if (FEEDBACK_AUTH) {
     headers.apikey = FEEDBACK_AUTH;
     headers.Authorization = `Bearer ${FEEDBACK_AUTH}`;

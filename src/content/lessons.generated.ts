@@ -164,7 +164,11 @@ export const sheetLessons: Lesson[] = [
           "iltaa",
           "päivää",
           "kiitos"
-        ]
+        ],
+        "explain": {
+          "fa": "«huomenta» یعنی صبح. iltaa برای عصر است و päivää برای روز.",
+          "en": "\"huomenta\" is for the morning. iltaa is for the evening and päivää for the daytime."
+        }
       },
       {
         "sentenceId": "s4",
@@ -173,7 +177,11 @@ export const sheetLessons: Lesson[] = [
           "huomenta",
           "hei",
           "moi"
-        ]
+        ],
+        "explain": {
+          "fa": "«iltaa» برای عصر و شب است. huomenta مال صبح است و hei و moi بعد از Hyvää نمی‌آیند.",
+          "en": "\"iltaa\" is for the evening. huomenta is for the morning, and hei/moi never follow Hyvää."
+        }
       },
       {
         "sentenceId": "s5",
@@ -182,7 +190,11 @@ export const sheetLessons: Lesson[] = [
           "Moi",
           "Hyvää",
           "Nähdään"
-        ]
+        ],
+        "explain": {
+          "fa": "«Kiitos» یعنی ممنون. moi سلام است، Hyvää تنها معنی کامل ندارد و Nähdään یعنی می‌بینمت.",
+          "en": "\"Kiitos\" means thanks. Moi is hi, Hyvää alone is incomplete and Nähdään means see you."
+        }
       }
     ]
   },
@@ -391,7 +403,11 @@ export const sheetLessons: Lesson[] = [
           "yota",
           "jötä",
           "ytä"
-        ]
+        ],
+        "explain": {
+          "fa": "در «yötä» حرف y و ö هر دو لازم‌اند. بدون نقطه (yota) یا با j کلمه‌ی دیگری می‌شود.",
+          "en": "\"yötä\" needs both y and ö. Without the dots (yota) or with j it becomes a different, wrong word."
+        }
       },
       {
         "sentenceId": "s5",
@@ -400,7 +416,11 @@ export const sheetLessons: Lesson[] = [
           "Tuli",
           "Tulli",
           "Tuulli"
-        ]
+        ],
+        "explain": {
+          "fa": "«Tuuli» با uu کشیده یعنی باد. Tuli با u کوتاه یعنی آتش.",
+          "en": "\"Tuuli\" with a long uu means wind. Tuli with a short u means fire."
+        }
       },
       {
         "sentenceId": "s1",
@@ -409,7 +429,11 @@ export const sheetLessons: Lesson[] = [
           "Aiti",
           "Äitti",
           "Eiti"
-        ]
+        ],
+        "explain": {
+          "fa": "«Äiti» با ä و یک t است. Aiti و Äitti غلط املایی‌اند و Eiti کلمه نیست.",
+          "en": "\"Äiti\" is spelled with ä and a single t. Aiti and Äitti are misspellings and Eiti is not a word."
+        }
       }
     ]
   },
@@ -571,7 +595,11 @@ export const sheetLessons: Lesson[] = [
           "kuulu",
           "kuuluun",
           "kiitos"
-        ]
+        ],
+        "explain": {
+          "fa": "شکل درست «kuuluu» با دو u در آخر است: Mitä kuuluu?",
+          "en": "The correct form is \"kuuluu\", with a double u at the end: Mitä kuuluu?"
+        }
       },
       {
         "sentenceId": "s6",
@@ -580,7 +608,11 @@ export const sheetLessons: Lesson[] = [
           "Kyllä",
           "Ole",
           "Moi"
-        ]
+        ],
+        "explain": {
+          "fa": "«Ei kiitos» یعنی نه، ممنون. Kyllä یعنی بله.",
+          "en": "\"Ei kiitos\" means no, thank you. Kyllä means yes."
+        }
       },
       {
         "sentenceId": "s3",
@@ -589,7 +621,11 @@ export const sheetLessons: Lesson[] = [
           "hyvää",
           "hyvä",
           "paljon"
-        ]
+        ],
+        "explain": {
+          "fa": "«hyvin» قید است، یعنی «خوب» به معنی «به‌خوبی». جواب «Mitä kuuluu?» می‌تواند Hyvää یا Ihan hyvin باشد.",
+          "en": "\"hyvin\" is an adverb (well). Both Hyvää and Ihan hyvin answer \"Mitä kuuluu?\"."
+        }
       }
     ]
   },
@@ -798,7 +834,11 @@ export const sheetLessons: Lesson[] = [
           "olet",
           "on",
           "ovat"
-        ]
+        ],
+        "explain": {
+          "fa": "با «minä» همیشه «olen» می‌آید: minä olen. olet مال sinä است و on مال hän.",
+          "en": "With \"minä\" the verb is always \"olen\". olet goes with sinä and on with hän."
+        }
       },
       {
         "sentenceId": "s5",
@@ -807,7 +847,11 @@ export const sheetLessons: Lesson[] = [
           "olen",
           "olet",
           "olemme"
-        ]
+        ],
+        "explain": {
+          "fa": "با «hän» فعل «on» می‌آید: hän on.",
+          "en": "With \"hän\" the verb is \"on\": hän on."
+        }
       },
       {
         "sentenceId": "s4",
@@ -816,7 +860,11 @@ export const sheetLessons: Lesson[] = [
           "Mikä",
           "Mistä",
           "Missä"
-        ]
+        ],
+        "explain": {
+          "fa": "برای پرسیدن درباره‌ی آدم «Kuka» (چه کسی) می‌گوییم. Mikä یعنی چه چیزی.",
+          "en": "Use \"Kuka\" (who) to ask about a person. Mikä means what."
+        }
       }
     ]
   },
@@ -1002,7 +1050,11 @@ export const sheetLessons: Lesson[] = [
           "Iran",
           "Iranissa",
           "Iraniin"
-        ]
+        ],
+        "explain": {
+          "fa": "برای «از ایران» به آخر کلمه ‎-sta اضافه می‌شود: Iranista. Iranissa یعنی در ایران.",
+          "en": "\"From Iran\" takes -sta: Iranista. Iranissa means in Iran."
+        }
       },
       {
         "sentenceId": "s1",
@@ -1011,7 +1063,11 @@ export const sheetLessons: Lesson[] = [
           "Missä",
           "Mikä",
           "Kuka"
-        ]
+        ],
+        "explain": {
+          "fa": "«Mistä» یعنی از کجا و برای اهل کجا بودن به کار می‌رود. Missä یعنی کجا (محل).",
+          "en": "\"Mistä\" means from where. Missä means where (location)."
+        }
       },
       {
         "sentenceId": "s5",
@@ -1020,7 +1076,11 @@ export const sheetLessons: Lesson[] = [
           "Suomi",
           "Suomesta",
           "suomea"
-        ]
+        ],
+        "explain": {
+          "fa": "برای ملیت صفت «suomalainen» می‌آید. Suomi اسم کشور است.",
+          "en": "Nationality uses the adjective \"suomalainen\". Suomi is the name of the country."
+        }
       }
     ]
   },
@@ -1207,7 +1267,11 @@ export const sheetLessons: Lesson[] = [
           "Puhut",
           "Puhua",
           "Puhutko"
-        ]
+        ],
+        "explain": {
+          "fa": "برای «من» فعل با ‎-n تمام می‌شود: Puhun. Puhut مال «تو» است.",
+          "en": "For \"I\" the verb ends in -n: Puhun. Puhut is for \"you\"."
+        }
       },
       {
         "sentenceId": "s1",
@@ -1216,7 +1280,11 @@ export const sheetLessons: Lesson[] = [
           "asun",
           "asua",
           "asuu"
-        ]
+        ],
+        "explain": {
+          "fa": "با «sinä» فعل با ‎-t تمام می‌شود: asut.",
+          "en": "With \"sinä\" the verb ends in -t: asut."
+        }
       },
       {
         "sentenceId": "s3",
@@ -1225,7 +1293,11 @@ export const sheetLessons: Lesson[] = [
           "Espoo",
           "Espoosta",
           "Espooseen"
-        ]
+        ],
+        "explain": {
+          "fa": "برای «در شهری» ‎-ssa می‌آید: Espoossa. Espoosta یعنی از اسپو.",
+          "en": "\"In a city\" takes -ssa: Espoossa. Espoosta means from Espoo."
+        }
       }
     ]
   },
@@ -1428,7 +1500,11 @@ export const sheetLessons: Lesson[] = [
           "viis",
           "kuusi",
           "yksi"
-        ]
+        ],
+        "explain": {
+          "fa": "شکل نوشتاری «viisi» است. viis شکل گفتاری همین عدد است.",
+          "en": "The written form is \"viisi\". viis is the spoken form of the same number."
+        }
       },
       {
         "sentenceId": "s4",
@@ -1437,7 +1513,11 @@ export const sheetLessons: Lesson[] = [
           "seitsemä",
           "kahdeksan",
           "yhdeksän"
-        ]
+        ],
+        "explain": {
+          "fa": "هفت به فنلاندی «seitsemän» است، با n در آخر.",
+          "en": "Seven is \"seitsemän\", with an n at the end."
+        }
       },
       {
         "sentenceId": "s1",
@@ -1446,7 +1526,11 @@ export const sheetLessons: Lesson[] = [
           "kolmen",
           "neljä",
           "nolla"
-        ]
+        ],
+        "explain": {
+          "fa": "ترتیب عددها: yksi (۱)، kaksi (۲)، kolme (۳).",
+          "en": "The numbers go yksi (1), kaksi (2), kolme (3)."
+        }
       }
     ]
   },
@@ -1636,7 +1720,11 @@ export const sheetLessons: Lesson[] = [
           "vuosi",
           "paljon",
           "kuinka"
-        ]
+        ],
+        "explain": {
+          "fa": "سؤال سن این است: Kuinka vanha sinä olet? یعنی «چقدر پیر هستی؟».",
+          "en": "The age question is Kuinka vanha sinä olet? (literally \"how old are you\")."
+        }
       },
       {
         "sentenceId": "s4",
@@ -1645,7 +1733,11 @@ export const sheetLessons: Lesson[] = [
           "vuosi",
           "vuoden",
           "vuonna"
-        ]
+        ],
+        "explain": {
+          "fa": "بعد از عدد، «vuosi» به «vuotta» تبدیل می‌شود: kaksitoista vuotta.",
+          "en": "After a number, vuosi becomes \"vuotta\": kaksitoista vuotta."
+        }
       },
       {
         "sentenceId": "s5",
@@ -1654,7 +1746,11 @@ export const sheetLessons: Lesson[] = [
           "Kymmenen",
           "Satta",
           "Sataa"
-        ]
+        ],
+        "explain": {
+          "fa": "صد به فنلاندی «Sata» است. Satta غلط املایی است.",
+          "en": "A hundred is \"Sata\". Satta is a misspelling."
+        }
       }
     ]
   },
@@ -1838,7 +1934,11 @@ export const sheetLessons: Lesson[] = [
           "Sukunimi",
           "Sukunimesi",
           "Etunimi"
-        ]
+        ],
+        "explain": {
+          "fa": "«نام خانوادگی‌ام» با پسوند ‎-ni ساخته می‌شود: Sukunimeni. Sukunimesi یعنی نام خانوادگی‌ات.",
+          "en": "\"My surname\" takes -ni: Sukunimeni. Sukunimesi means your surname."
+        }
       },
       {
         "sentenceId": "s3",
@@ -1847,7 +1947,11 @@ export const sheetLessons: Lesson[] = [
           "puhelinnumeroni",
           "puhelinnumero",
           "osoitteesi"
-        ]
+        ],
+        "explain": {
+          "fa": "در سؤال از طرف مقابل «‎-si» (مال تو) لازم است: puhelinnumerosi.",
+          "en": "Asking about the other person needs -si (your): puhelinnumerosi."
+        }
       },
       {
         "sentenceId": "s6",
@@ -1856,7 +1960,11 @@ export const sheetLessons: Lesson[] = [
           "lomaketta",
           "osoite",
           "nimi"
-        ]
+        ],
+        "explain": {
+          "fa": "بعد از «Tässä on» اسم به شکل ساده می‌آید: Tässä on lomake.",
+          "en": "After \"Tässä on\" the noun stays in its basic form: Tässä on lomake."
+        }
       }
     ]
   },
@@ -2145,7 +2253,11 @@ export const sheetLessons: Lesson[] = [
           "olet",
           "on",
           "ovat"
-        ]
+        ],
+        "explain": {
+          "fa": "با «minä» فعل «olen» می‌آید.",
+          "en": "With \"minä\" the verb is \"olen\"."
+        }
       },
       {
         "sentenceId": "s4",
@@ -2154,7 +2266,11 @@ export const sheetLessons: Lesson[] = [
           "olen",
           "olemme",
           "on"
-        ]
+        ],
+        "explain": {
+          "fa": "با «sinä» فعل «olet» می‌آید: Mistä sinä olet?",
+          "en": "With \"sinä\" the verb is \"olet\": Mistä sinä olet?"
+        }
       },
       {
         "sentenceId": "s5",
@@ -2163,7 +2279,11 @@ export const sheetLessons: Lesson[] = [
           "Iran",
           "Iraniin",
           "Iranissa"
-        ]
+        ],
+        "explain": {
+          "fa": "برای «از ایران» ‎-sta اضافه می‌شود: Iranista.",
+          "en": "\"From Iran\" takes -sta: Iranista."
+        }
       },
       {
         "sentenceId": "s6",
@@ -2172,7 +2292,11 @@ export const sheetLessons: Lesson[] = [
           "anteeksi",
           "moi",
           "ei"
-        ]
+        ],
+        "explain": {
+          "fa": "جواب معمول «Hyvää, kiitos» است، یعنی خوبم، ممنون.",
+          "en": "The usual answer is \"Hyvää, kiitos\": good, thanks."
+        }
       }
     ]
   },
@@ -2484,7 +2608,11 @@ export const sheetLessons: Lesson[] = [
           "euro",
           "euron",
           "eurolla"
-        ]
+        ],
+        "explain": {
+          "fa": "بعد از عدد بیشتر از یک، اسم ‎-a می‌گیرد: kaksi euroa.",
+          "en": "After a number above one, the noun takes -a: kaksi euroa."
+        }
       },
       {
         "sentenceId": "s4",
@@ -2493,7 +2621,11 @@ export const sheetLessons: Lesson[] = [
           "kortti",
           "korttia",
           "kortista"
-        ]
+        ],
+        "explain": {
+          "fa": "برای «با کارت» پسوند ‎-lla می‌آید: kortilla. tt به t تبدیل می‌شود.",
+          "en": "\"By card\" takes -lla: kortilla. Note tt becomes t."
+        }
       },
       {
         "sentenceId": "s1",
@@ -2502,7 +2634,11 @@ export const sheetLessons: Lesson[] = [
           "haluan",
           "olen",
           "kiitos"
-        ]
+        ],
+        "explain": {
+          "fa": "در سؤال قیمت فعل «maksaa» (قیمت داشتن) می‌آید: Paljonko tämä maksaa?",
+          "en": "Asking a price uses \"maksaa\" (to cost): Paljonko tämä maksaa?"
+        }
       },
       {
         "sentenceId": "s7",
@@ -2511,7 +2647,11 @@ export const sheetLessons: Lesson[] = [
           "Mistä",
           "Mikä",
           "Paljonko"
-        ]
+        ],
+        "explain": {
+          "fa": "برای پرسیدن جای چیزی «Missä» (کجا) می‌آید. Mistä یعنی از کجا.",
+          "en": "Use \"Missä\" (where) to ask for a location. Mistä means from where."
+        }
       }
     ]
   },
@@ -2777,7 +2917,11 @@ export const sheetLessons: Lesson[] = [
           "Minä",
           "Minun",
           "Minusta"
-        ]
+        ],
+        "explain": {
+          "fa": "برای «دارم» می‌گوییم «Minulla on»، یعنی «پیش من هست».",
+          "en": "\"I have\" is \"Minulla on\", literally \"at me is\"."
+        }
       },
       {
         "sentenceId": "s2",
@@ -2786,7 +2930,11 @@ export const sheetLessons: Lesson[] = [
           "Tarvita",
           "Tarvitset",
           "Tarvitsee"
-        ]
+        ],
+        "explain": {
+          "fa": "برای «من» فعل با ‎-n تمام می‌شود: Tarvitsen.",
+          "en": "For \"I\" the verb ends in -n: Tarvitsen."
+        }
       },
       {
         "sentenceId": "s6",
@@ -2795,7 +2943,11 @@ export const sheetLessons: Lesson[] = [
           "päivä",
           "päivää",
           "päivästä"
-        ]
+        ],
+        "explain": {
+          "fa": "«در روز» با ‎-ssä ساخته می‌شود: päivässä.",
+          "en": "\"Per day\" takes -ssä: päivässä."
+        }
       },
       {
         "sentenceId": "s4",
@@ -2804,7 +2956,11 @@ export const sheetLessons: Lesson[] = [
           "on",
           "olen",
           "ovat"
-        ]
+        ],
+        "explain": {
+          "fa": "منفی «minulla on» این است: minulla ei ole. بعد از ei، on به ole تبدیل می‌شود.",
+          "en": "The negative of \"minulla on\" is \"minulla ei ole\": after ei, on becomes ole."
+        }
       }
     ]
   }

@@ -28,6 +28,8 @@ export type Gap = {
   sentenceId: string;
   answer: string;
   distractors: string[];
+  /** Why the answer is right, shown when the learner picks a wrong option. */
+  explain?: Translated;
 };
 
 export type Lesson = {

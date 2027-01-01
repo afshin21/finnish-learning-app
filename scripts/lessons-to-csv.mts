@@ -20,7 +20,7 @@ for (const l of allLessons) {
     r('grammar_body', id, '', g.body.fa, g.body.en);
     for (const t of g.table ?? []) r('grammar_row', id, t.fi, t.tr.fa, t.tr.en);
   });
-  for (const g of l.gaps) r('gap', g.sentenceId, g.answer, '', '', '', g.distractors.join('|'));
+  for (const g of l.gaps) r('gap', g.sentenceId, g.answer, g.explain?.fa ?? '', g.explain?.en ?? '', '', g.distractors.join('|'));
 }
 writeFileSync(new URL('../content/lessons.csv', import.meta.url), toCsv(rows));
 console.log(`${rows.length - 1} rows, ${allLessons.length} lessons`);

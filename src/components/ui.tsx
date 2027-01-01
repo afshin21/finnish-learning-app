@@ -187,6 +187,86 @@ export function FeedbackButton({ lang, screen }: { lang: Lang; screen: string })
   );
 }
 
+const REPORT_REASONS = ['reportWrongAnswer', 'reportTwoRight', 'reportTranslation', 'reportAudio', 'reportOther'] as const;
+
+/** Small "report a problem" link for one exercise. Sends the exercise details with the report. */
+export function ReportButton({ lang, screen, context }: { lang: Lang; screen: string; context: Record<string, unknown> }) {
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState<(typeof REPORT_REASONS)[number] | null>(null);
+  const [text, setText] = useState('');
+  const [sent, setSent] = useState(false);
+
+  const close = () => {
+    setOpen(false);
+    setReason(null);
+    setText('');
+    setSent(false);
+  };
+
+  return (
+    <>
+      <Pressable onPress={() => setOpen(true)} hitSlop={10} accessibilityLabel={t(lang, 'report')}>
+        <Text style={[styles.muted, { fontSize: 13 }]}>🚩 {t(lang, 'report')}</Text>
+      </Pressable>
+      <Modal visible={open} transparent animationType="fade" onRequestClose={close}>
+        <View style={styles.modalBg}>
+          <View style={[styles.modal, { direction: lang === 'fa' ? 'rtl' : 'ltr' }]}>
+            {sent ? (
+              <>
+                <Text style={styles.h2}>{t(lang, 'reportThanks')}</Text>
+                <Btn label={t(lang, 'done')} onPress={close} />
+              </>
+            ) : (
+              <>
+                <Text style={styles.h2}>{t(lang, 'reportTitle')}</Text>
+                <View style={{ gap: 8 }}>
+                  {REPORT_REASONS.map((r) => (
+                    <Pressable
+                      key={r}
+                      onPress={() => setReason(r)}
+                      style={[
+                        styles.card,
+                        { paddingVertical: 10 },
+                        reason === r && { borderColor: colors.primary, backgroundColor: colors.primarySoft },
+                      ]}
+                    >
+                      <Text style={styles.body}>{t(lang, r)}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+                <TextInput
+                  value={text}
+                  onChangeText={setText}
+                  placeholder={t(lang, 'reportPlaceholder')}
+                  multiline
+                  style={[styles.input, { textAlign: lang === 'fa' ? 'right' : 'left' }]}
+                />
+                <View style={styles.row}>
+                  <Btn label={t(lang, 'cancel')} kind="ghost" onPress={close} />
+                  <Btn
+                    label={t(lang, 'send')}
+                    disabled={!reason && !text.trim()}
+                    onPress={async () => {
+                      await sendFeedback({
+                        kind: 'report',
+                        screen,
+                        text: [reason ? t('en', reason) : '', text.trim()].filter(Boolean).join(' | '),
+                        lang,
+                        context,
+                      });
+                      setSent(true);
+                    }}
+                  />
+                </View>
+              </>
+            )}
+          </View>
+        </View>
+      </Modal>
+    </>
+  );
+}
+
 export const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 48, gap: 14, width: '100%', maxWidth: 640, alignSelf: 'center' },
   fi: { writingDirection: 'ltr', color: colors.text, fontFamily: fonts.regular },
