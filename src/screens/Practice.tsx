@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { Btn, Card, colors, Fi, Header, Page, SpeakBtn, styles } from '../components/ui';
+import { Btn, Card, colors, Fi, fonts, Header, Page, ReportButton, SpeakBtn, styles } from '../components/ui';
 import type { Lang, Lesson } from '../content/types';
 import { track } from '../lib/analytics';
 import { buildSession, type Exercise } from '../lib/exercises';
 import { t } from '../lib/i18n';
+import { playCorrect, playWrong } from '../lib/sfx';
 import { speakFi } from '../lib/speech';
 
 export function Practice({
@@ -61,6 +62,8 @@ export function Practice({
 
   const check = () => {
     setChecked(true);
+    if (isCorrect) playCorrect();
+    else playWrong();
     const firstTry = !retried.has(ex);
     if (isCorrect && firstTry) setCorrectCount((n) => n + 1);
     if (!isCorrect && firstTry) {
@@ -91,13 +94,21 @@ export function Practice({
         <View style={{ height: 6, width: `${progress * 100}%`, backgroundColor: colors.primary }} />
       </View>
       <Page>
-        <Text style={styles.muted}>
-          {ex.kind === 'meaning' && t(lang, 'qMeaning')}
-          {ex.kind === 'reverse' && t(lang, 'qReverse')}
-          {ex.kind === 'listen' && t(lang, 'qListen')}
-          {ex.kind === 'gap' && t(lang, 'qGap')}
-          {ex.kind === 'order' && t(lang, 'qOrder')}
-        </Text>
+        <View style={[styles.row, { justifyContent: 'space-between', flexWrap: 'nowrap' }]}>
+          <Text style={[styles.muted, { flexShrink: 1 }]}>
+            {ex.kind === 'meaning' && t(lang, 'qMeaning')}
+            {ex.kind === 'reverse' && t(lang, 'qReverse')}
+            {ex.kind === 'listen' && t(lang, 'qListen')}
+            {ex.kind === 'gap' && t(lang, 'qGap')}
+            {ex.kind === 'order' && t(lang, 'qOrder')}
+          </Text>
+          <ReportButton
+            key={idx}
+            lang={lang}
+            screen={`practice:${lesson.id}:${ex.kind}`}
+            context={reportContext(lesson.id, ex, checked ? userAnswer : null)}
+          />
+        </View>
 
         <Card style={{ alignItems: 'center', paddingVertical: 24 }}>
           {ex.kind === 'meaning' && (
@@ -117,7 +128,7 @@ export function Practice({
             <>
               <Fi style={[styles.h2, { textAlign: 'center' }]}>
                 {ex.before}
-                <Text style={{ color: colors.primary }}>{picked ?? '_____'}</Text>
+                <Text style={{ color: colors.primary, fontFamily: fonts.regular }}>{picked ?? '_____'}</Text>
                 {ex.after}
               </Fi>
               <Text style={styles.muted}>{ex.hint}</Text>
@@ -126,7 +137,7 @@ export function Practice({
           {ex.kind === 'order' && (
             <>
               <Text style={styles.body}>{ex.hint}</Text>
-              <Fi style={[styles.h2, { minHeight: 30, textAlign: 'center' }]}>
+              <Fi style={[styles.h2, { minHeight: 30, textAlign: 'center', direction: 'ltr' }]}>
                 {order.map((i) => ex.tokens[i]).join(' ') || ' '}
               </Fi>
             </>
@@ -155,7 +166,7 @@ export function Practice({
                   {optionsAreFi ? (
                     <Fi style={{ fontSize: 17 }}>{o}</Fi>
                   ) : (
-                    <Text style={{ fontSize: 17, color: colors.text }}>{o}</Text>
+                    <Text style={{ fontSize: 17, color: colors.text, fontFamily: fonts.regular }}>{o}</Text>
                   )}
                 </Pressable>
               );
@@ -191,12 +202,14 @@ export function Practice({
             style={{
               backgroundColor: isCorrect ? colors.goodSoft : colors.badSoft,
               borderColor: isCorrect ? colors.good : colors.bad,
+              gap: 6,
             }}
           >
-            <Text style={[styles.body, { fontWeight: '700', color: isCorrect ? colors.good : colors.bad }]}>
+            <Text style={[styles.body, { fontWeight: '700', fontFamily: fonts.bold, color: isCorrect ? colors.good : colors.bad }]}>
               {isCorrect ? t(lang, 'correct') : t(lang, 'wrong')}
             </Text>
-            {!isCorrect && (optionsAreFi || isOrder ? <Fi style={styles.body}>{rightAnswer}</Fi> : <Text style={styles.body}>{rightAnswer}</Text>)}
+            {!isCorrect && (optionsAreFi || isOrder ? <Fi style={[styles.body, { fontFamily: fonts.bold, direction: 'ltr', alignSelf: 'flex-start' }]}>{rightAnswer}</Fi> : <Text style={[styles.body, { fontFamily: fonts.bold }]}>{rightAnswer}</Text>)}
+            <Explanation ex={ex} lang={lang} isCorrect={isCorrect} picked={picked} />
           </Card>
         )}
 
@@ -208,4 +221,52 @@ export function Practice({
       </Page>
     </>
   );
+}
+
+/** The extra line(s) under "correct" / "wrong": meaning of the answer and why the pick was wrong. */
+function Explanation({ ex, lang, isCorrect, picked }: { ex: Exercise; lang: Lang; isCorrect: boolean; picked: string | null }) {
+  const lines: { fi?: string; text: string }[] = [];
+  const pickedOther = !isCorrect && picked && 'gloss' in ex ? ex.gloss[picked] : undefined;
+  const means = t(lang, 'meaningOf');
+
+  if (ex.kind === 'listen') {
+    lines.push({ fi: ex.answer, text: `${means} «${ex.meaning}»` });
+    if (pickedOther) lines.push({ fi: picked!, text: `${means} «${pickedOther}»` });
+  } else if (!isCorrect && ex.kind === 'meaning') {
+    lines.push({ fi: ex.prompt, text: `${means} «${ex.answer}»` });
+    if (pickedOther) lines.push({ fi: pickedOther, text: `${means} «${picked}»` });
+  } else if (!isCorrect && ex.kind === 'reverse') {
+    if (pickedOther) lines.push({ fi: picked!, text: `${means} «${pickedOther}»` });
+  } else if (!isCorrect && ex.kind === 'gap') {
+    lines.push({ fi: ex.sentence, text: ex.hint });
+    if (ex.explain) lines.push({ text: `${t(lang, 'why')}: ${ex.explain}` });
+  } else if (!isCorrect && ex.kind === 'order') {
+    lines.push({ text: `${t(lang, 'translation')}: ${ex.hint}` });
+  }
+  if (!lines.length) return null;
+  return (
+    <View style={{ gap: 4, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8 }}>
+      {lines.map((l, i) => (
+        <View key={i} style={[styles.row, { gap: 6 }]}>
+          {l.fi && <Fi style={[styles.body, { fontFamily: fonts.bold, direction: 'ltr' }]}>{l.fi}</Fi>}
+          <Text style={styles.body}>{l.text}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+function reportContext(lessonId: string, ex: Exercise, answered: string | null): Record<string, unknown> {
+  const base = { lesson: lessonId, kind: ex.kind, answered };
+  switch (ex.kind) {
+    case 'meaning':
+    case 'reverse':
+      return { ...base, prompt: ex.prompt, answer: ex.answer, options: ex.options };
+    case 'listen':
+      return { ...base, audio: ex.audio, answer: ex.answer, options: ex.options };
+    case 'gap':
+      return { ...base, ref: ex.lessonRef, sentence: ex.sentence, answer: ex.answer, options: ex.options };
+    case 'order':
+      return { ...base, sentence: ex.audio, hint: ex.hint };
+  }
 }

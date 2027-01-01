@@ -6,12 +6,35 @@ const KEY = 'fla-state-v1';
 
 export type SrsItem = { wordKey: string; card: Card };
 
+/** Answers from the onboarding questions. */
+export type Profile = {
+  level: string;
+  stay: string | null;
+  goals: string[];
+  dailyMinutes: number;
+  practiceTime: string | null;
+};
+
 export type AppState = {
   lang: Lang | null;
   userId: string;
   completedLessons: string[];
   srs: Record<string, Card>;
   activeDays: string[];
+  /** Flashcards made from AI conversations, keyed "ai/<fi>". */
+  customCards: Record<string, { fi: string; tr: string }>;
+  /** Per scenario: words the learner got wrong or did not know, for the next visit. */
+  weakWords: Record<string, string[]>;
+  /** Missions marked as done, "<scenarioId>/<level>". */
+  missionsDone: string[];
+  /** Finished AI conversations per scenario. */
+  talks: Record<string, number>;
+  /** Units opened early with "I already know this". */
+  unlockedUnits: string[];
+  /** Set when the onboarding questions are answered. */
+  profile: Profile | null;
+  /** True once the learner has seen the account step (signed in or chose "later"). */
+  accountPrompted: boolean;
 };
 
 const scheduler = fsrs({ enable_fuzz: true });
@@ -25,6 +48,13 @@ export const initialState = (): AppState => ({
   completedLessons: [],
   srs: {},
   activeDays: [],
+  customCards: {},
+  weakWords: {},
+  missionsDone: [],
+  talks: {},
+  unlockedUnits: [],
+  profile: null,
+  accountPrompted: false,
 });
 
 const reviveCard = (c: Card): Card => ({
@@ -32,6 +62,13 @@ const reviveCard = (c: Card): Card => ({
   due: new Date(c.due),
   last_review: c.last_review ? new Date(c.last_review) : undefined,
 });
+
+/** Rebuilds a state from JSON (local storage or the account backup). */
+export function reviveState(parsed: Partial<AppState>): AppState {
+  const srs: Record<string, Card> = {};
+  for (const [k, c] of Object.entries(parsed.srs ?? {})) srs[k] = reviveCard(c);
+  return { ...initialState(), ...parsed, srs } as AppState;
+}
 
 export async function loadState(): Promise<AppState> {
   try {
@@ -94,4 +131,33 @@ export function streak(s: AppState): number {
     d.setDate(d.getDate() - 1);
   }
   return n;
+}
+
+export const aiCardKey = (fi: string) => 'ai/' + fi.trim().toLowerCase();
+
+/** Adds flashcards from a conversation and remembers weak words for the scenario. */
+export function addAiCards(
+  s: AppState,
+  scenarioId: string,
+  cards: { fi: string; tr: string }[],
+  weak: string[],
+): AppState {
+  const customCards = { ...s.customCards };
+  const keys: string[] = [];
+  for (const c of cards) {
+    if (!c.fi.trim()) continue;
+    const k = aiCardKey(c.fi);
+    customCards[k] = { fi: c.fi.trim(), tr: c.tr };
+    keys.push(k);
+  }
+  const prevWeak = s.weakWords[scenarioId] ?? [];
+  const weakWords = { ...s.weakWords, [scenarioId]: Array.from(new Set([...weak, ...prevWeak])).slice(0, 12) };
+  const talks = { ...s.talks, [scenarioId]: (s.talks[scenarioId] ?? 0) + 1 };
+  return addCards({ ...s, customCards, weakWords, talks }, keys);
+}
+
+/** Cards the learner has seen, and cards FSRS expects them to remember for 3+ weeks. */
+export function wordStats(s: AppState): { seen: number; learned: number } {
+  const cards = Object.values(s.srs);
+  return { seen: cards.length, learned: cards.filter((c) => c.stability >= 21).length };
 }

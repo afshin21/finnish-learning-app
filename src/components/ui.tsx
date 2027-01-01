@@ -16,6 +16,9 @@ import { sendFeedback } from '../lib/analytics';
 import { t } from '../lib/i18n';
 import { speakFi } from '../lib/speech';
 
+/** Vazirmatn (SIL Open Font License): Persian UI font that also covers Finnish letters (ä, ö). */
+export const fonts = { regular: 'Vazirmatn_400Regular', bold: 'Vazirmatn_700Bold' };
+
 export const colors = {
   bg: '#F6F8FB',
   card: '#FFFFFF',
@@ -184,16 +187,96 @@ export function FeedbackButton({ lang, screen }: { lang: Lang; screen: string })
   );
 }
 
+const REPORT_REASONS = ['reportWrongAnswer', 'reportTwoRight', 'reportTranslation', 'reportAudio', 'reportOther'] as const;
+
+/** Small "report a problem" link for one exercise. Sends the exercise details with the report. */
+export function ReportButton({ lang, screen, context }: { lang: Lang; screen: string; context: Record<string, unknown> }) {
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState<(typeof REPORT_REASONS)[number] | null>(null);
+  const [text, setText] = useState('');
+  const [sent, setSent] = useState(false);
+
+  const close = () => {
+    setOpen(false);
+    setReason(null);
+    setText('');
+    setSent(false);
+  };
+
+  return (
+    <>
+      <Pressable onPress={() => setOpen(true)} hitSlop={10} accessibilityLabel={t(lang, 'report')}>
+        <Text style={[styles.muted, { fontSize: 13 }]}>🚩 {t(lang, 'report')}</Text>
+      </Pressable>
+      <Modal visible={open} transparent animationType="fade" onRequestClose={close}>
+        <View style={styles.modalBg}>
+          <View style={[styles.modal, { direction: lang === 'fa' ? 'rtl' : 'ltr' }]}>
+            {sent ? (
+              <>
+                <Text style={styles.h2}>{t(lang, 'reportThanks')}</Text>
+                <Btn label={t(lang, 'done')} onPress={close} />
+              </>
+            ) : (
+              <>
+                <Text style={styles.h2}>{t(lang, 'reportTitle')}</Text>
+                <View style={{ gap: 8 }}>
+                  {REPORT_REASONS.map((r) => (
+                    <Pressable
+                      key={r}
+                      onPress={() => setReason(r)}
+                      style={[
+                        styles.card,
+                        { paddingVertical: 10 },
+                        reason === r && { borderColor: colors.primary, backgroundColor: colors.primarySoft },
+                      ]}
+                    >
+                      <Text style={styles.body}>{t(lang, r)}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+                <TextInput
+                  value={text}
+                  onChangeText={setText}
+                  placeholder={t(lang, 'reportPlaceholder')}
+                  multiline
+                  style={[styles.input, { textAlign: lang === 'fa' ? 'right' : 'left' }]}
+                />
+                <View style={styles.row}>
+                  <Btn label={t(lang, 'cancel')} kind="ghost" onPress={close} />
+                  <Btn
+                    label={t(lang, 'send')}
+                    disabled={!reason && !text.trim()}
+                    onPress={async () => {
+                      await sendFeedback({
+                        kind: 'report',
+                        screen,
+                        text: [reason ? t('en', reason) : '', text.trim()].filter(Boolean).join(' | '),
+                        lang,
+                        context,
+                      });
+                      setSent(true);
+                    }}
+                  />
+                </View>
+              </>
+            )}
+          </View>
+        </View>
+      </Modal>
+    </>
+  );
+}
+
 export const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 48, gap: 14, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  fi: { writingDirection: 'ltr', color: colors.text },
-  h1: { fontSize: 26, fontWeight: '700', color: colors.text },
-  h2: { fontSize: 19, fontWeight: '700', color: colors.text },
-  body: { fontSize: 16, lineHeight: 26, color: colors.text, textAlign: 'auto' },
-  muted: { fontSize: 14, color: colors.muted },
+  fi: { writingDirection: 'ltr', color: colors.text, fontFamily: fonts.regular },
+  h1: { fontSize: 26, fontWeight: '700', fontFamily: fonts.bold, color: colors.text },
+  h2: { fontSize: 19, fontWeight: '700', fontFamily: fonts.bold, color: colors.text },
+  body: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 26, color: colors.text, textAlign: 'auto' },
+  muted: { fontFamily: fonts.regular, fontSize: 14, color: colors.muted },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
   btn: { paddingVertical: 14, paddingHorizontal: 20, borderRadius: 12, alignItems: 'center' },
-  btnText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  btnText: { color: '#fff', fontSize: 16, fontWeight: '700', fontFamily: fonts.bold },
   speak: { padding: 4 },
   card: {
     backgroundColor: colors.card,
@@ -214,8 +297,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.card,
     gap: 8,
   },
-  headerTitle: { fontSize: 17, fontWeight: '700', color: colors.text, flexShrink: 1 },
-  headerLink: { fontSize: 15, color: colors.primary },
+  headerTitle: { fontSize: 17, fontWeight: '700', fontFamily: fonts.bold, color: colors.text, flexShrink: 1 },
+  headerLink: { fontFamily: fonts.regular, fontSize: 15, color: colors.primary },
   modalBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'center', padding: 20 },
   modal: { backgroundColor: colors.card, borderRadius: 16, padding: 20, gap: 14, maxWidth: 520, width: '100%', alignSelf: 'center' },
   input: {
@@ -225,6 +308,7 @@ export const styles = StyleSheet.create({
     padding: 12,
     minHeight: 110,
     fontSize: 16,
+    fontFamily: fonts.regular,
     textAlignVertical: 'top',
   },
 });

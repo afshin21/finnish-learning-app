@@ -1,0 +1,335 @@
+lesson_id,kind,item_id,fi,fa,en,spoken,extra
+u1-hello,lesson,A1,Hei!,سلام و خداحافظ,Hello and goodbye,,u1
+u1-hello,goal,,,در ساعت‌های مختلف روز سلام کنید و خداحافظی کنید.,Say hello at different times of day and say goodbye.,,
+u1-hello,word,hei,hei,سلام,hi,,phrase
+u1-hello,word,moi,moi,سلام (خودمانی),hi (casual),,phrase
+u1-hello,word,huomenta,huomenta,صبح بخیر,good morning,,phrase
+u1-hello,word,paivaa,päivää,روز بخیر,good day,,phrase
+u1-hello,word,iltaa,iltaa,عصر بخیر,good evening,,phrase
+u1-hello,word,hei-hei,hei hei,خداحافظ,bye,,phrase
+u1-hello,word,nahdaan,nähdään,می‌بینمت,see you,,phrase
+u1-hello,word,kiitos,kiitos,ممنون,thank you,,phrase
+u1-hello,sentence,s1,Hei!,سلام!,Hi!,Moi!,
+u1-hello,sentence,s2,Hyvää huomenta!,صبح بخیر!,Good morning!,Huomenta!,
+u1-hello,sentence,s3,Hyvää päivää!,روز بخیر!,Good day!,Päivää!,
+u1-hello,sentence,s4,Hyvää iltaa!,عصر بخیر!,Good evening!,Iltaa!,
+u1-hello,sentence,s5,"Kiitos, hei hei!",ممنون، خداحافظ!,"Thanks, bye!","Kiitti, moi moi!",
+u1-hello,sentence,s6,Nähdään huomenna!,فردا می‌بینمت!,See you tomorrow!,,
+u1-hello,grammar,g1,,فنلاندی همان‌طور که نوشته می‌شود خوانده می‌شود,Finnish is read as it is written,,
+u1-hello,grammar_body,g1,,در فنلاندی هر حرف تقریباً همیشه یک صدا دارد و همه‌ی حروف خوانده می‌شوند. تکیه‌ی کلمه همیشه روی هجای اول است: HUO-men-ta. «Hyvää» یعنی «خوب» و جلوی سلام‌ها می‌آید، ولی در گفتار اغلب حذف می‌شود.,"In Finnish each letter almost always has one sound and every letter is pronounced. Stress is always on the first syllable: HUO-men-ta. ""Hyvää"" means ""good"" and comes before greetings, but in speech it is often dropped.",,
+u1-hello,gap,s2,huomenta,«huomenta» یعنی صبح. iltaa برای عصر است و päivää برای روز.,"""huomenta"" is for the morning. iltaa is for the evening and päivää for the daytime.",,kiitos|moi|hei
+u1-hello,gap,s4,iltaa,«iltaa» برای عصر و شب است. huomenta مال صبح است و hei و moi بعد از Hyvää نمی‌آیند.,"""iltaa"" is for the evening. huomenta is for the morning, and hei/moi never follow Hyvää.",,kiitos|anteeksi|moi
+u1-hello,gap,s5,Kiitos,«Kiitos» یعنی ممنون و با دو i و یک s نوشته می‌شود.,"""Kiitos"" means thanks. It is spelled with a double i and one s.",,Kiito|Kitos|Kiitoss
+u1-sounds,lesson,A1,"Ä, ö, y",صداهای خاص فنلاندی و حروف کشیده,"The sounds ä, ö, y and long sounds",,u1
+u1-sounds,goal,,,صداهایی را که در فارسی نیست بشناسید و بفهمید کشیده گفتن حرف، معنی را عوض می‌کند.,Recognise the sounds that Persian lacks and learn that long sounds change meaning.,,
+u1-sounds,word,aiti,äiti,مادر,mother,,noun
+u1-sounds,word,isa,isä,پدر,father,,noun
+u1-sounds,word,yo,yö,شب,night,,noun
+u1-sounds,word,tyo,työ,کار,work,,noun
+u1-sounds,word,tuli,tuli,آتش,fire,,noun
+u1-sounds,word,tuuli,tuuli,باد,wind,,noun
+u1-sounds,word,tee,tee,چای,tea,,noun
+u1-sounds,word,kylla,kyllä,بله,yes,,adv
+u1-sounds,sentence,s1,Äiti ja isä.,مادر و پدر.,Mother and father.,,
+u1-sounds,sentence,s2,Hyvää yötä!,شب بخیر!,Good night!,,
+u1-sounds,sentence,s3,"Tee, kiitos.",چای، لطفاً.,"Tea, please.",,
+u1-sounds,sentence,s4,"Kyllä, kiitos.",بله، ممنون.,"Yes, thank you.",,
+u1-sounds,sentence,s5,Tuuli on kylmä.,باد سرد است.,The wind is cold.,,
+u1-sounds,sentence,s6,Hyvää työpäivää!,روز کاری خوبی داشته باشی!,Have a good working day!,,
+u1-sounds,grammar,g1,,ä، ö و y را چطور بگوییم؟,"How to say ä, ö and y",,
+u1-sounds,grammar_body,g1,,ä تقریباً همان «ـَ» فارسی است، مثل «سَگ». ولی a صدای «آ»ی کوتاه دارد. ö را این‌طور بگویید: دهان را برای «اِ» آماده کنید و لب‌ها را گرد کنید. y را این‌طور بگویید: «ای» بگویید و لب‌ها را گرد کنید، مثل u در زبان فرانسوی.,"ä is like a in ""cat"". a is a short ""ah"". For ö, say ""e"" with rounded lips. For y, say ""ee"" with rounded lips, like French u or German ü.",,
+u1-sounds,grammar_row,g1,a – ä,آ کوتاه – ـَ,ah – a (cat),,
+u1-sounds,grammar_row,g1,o – ö,اُ – اِ با لب گرد,o – e with round lips,,
+u1-sounds,grammar_row,g1,u – y,او – ای با لب گرد,oo – ee with round lips,,
+u1-sounds,grammar,g2,,حرف کشیده معنی را عوض می‌کند,Long sounds change the meaning,,
+u1-sounds,grammar_body,g2,,وقتی حرفی دو بار نوشته شود، آن را کشیده‌تر می‌گوییم: tuli (آتش) ولی tuuli (باد). این تفاوت برای فنلاندی‌ها مهم است. پس حرف‌های دوتایی را واقعاً بکشید.,"A doubled letter is said longer: tuli (fire) but tuuli (wind). Finns hear this difference clearly, so really lengthen doubled letters.",,
+u1-sounds,grammar_row,g2,tuli,آتش,fire,,
+u1-sounds,grammar_row,g2,tuuli,باد,wind,,
+u1-sounds,gap,s2,yötä,در «yötä» حرف y و ö هر دو لازم‌اند. بدون نقطه (yota) یا با j کلمه‌ی دیگری می‌شود.,"""yötä"" needs both y and ö. Without the dots (yota) or with j it becomes a different, wrong word.",,yota|jötä|ytä
+u1-sounds,gap,s5,Tuuli,«Tuuli» با uu کشیده یعنی باد. Tuli با u کوتاه یعنی آتش.,"""Tuuli"" with a long uu means wind. Tuli with a short u means fire.",,Tuulli|Tuuly|Tuulii
+u1-sounds,gap,s1,Äiti,«Äiti» با ä و یک t است. Aiti و Äitti غلط املایی‌اند و Eiti کلمه نیست.,"""Äiti"" is spelled with ä and a single t. Aiti and Äitti are misspellings and Eiti is not a word.",,Aiti|Äitti|Eiti
+u1-polite,lesson,A1,Mitä kuuluu?,حالت چطوره؟ و کلمه‌های مودبانه,How are you? and polite words,,u1
+u1-polite,goal,,,حال کسی را بپرسید، جواب بدهید، تشکر و عذرخواهی کنید.,"Ask how someone is, answer, say thanks and sorry.",,
+u1-polite,word,mita-kuuluu,mitä kuuluu?,حالت چطوره؟,how are you?,,phrase
+u1-polite,word,hyvaa,hyvää,خوب,good,,adj
+u1-polite,word,entä,entä sinulle?,تو چطور؟,and you?,,phrase
+u1-polite,word,anteeksi,anteeksi,ببخشید,sorry / excuse me,,phrase
+u1-polite,word,ole-hyva,ole hyvä,بفرمایید / خواهش می‌کنم,here you go / you're welcome,,phrase
+u1-polite,word,kiitos-paljon,kiitos paljon,خیلی ممنون,thanks a lot,,phrase
+u1-polite,word,ei,ei,نه,no,,adv
+u1-polite,word,ihan-hyvin,ihan hyvin,نسبتاً خوب,quite well,,phrase
+u1-polite,sentence,s1,Mitä kuuluu?,حالت چطوره؟,How are you?,Mitä kuuluu?,
+u1-polite,sentence,s2,"Hyvää, kiitos. Entä sinulle?",خوبم، ممنون. تو چطور؟,"Good, thanks. And you?","Hyvää, kiitti. Entä sulle?",
+u1-polite,sentence,s3,"Ihan hyvin, kiitos.",نسبتاً خوبم، ممنون.,"Quite well, thanks.",,
+u1-polite,sentence,s4,Anteeksi!,ببخشید!,Sorry! / Excuse me!,,
+u1-polite,sentence,s5,Kiitos paljon! – Ole hyvä!,خیلی ممنون! – خواهش می‌کنم!,Thanks a lot! – You're welcome!,,
+u1-polite,sentence,s6,Ei kiitos.,نه، ممنون.,"No, thank you.",,
+u1-polite,grammar,g1,,«ole hyvä» دو معنی دارد,"""ole hyvä"" has two meanings",,
+u1-polite,grammar_body,g1,,وقتی چیزی به کسی می‌دهید، می‌گویید «Ole hyvä» یعنی «بفرمایید». وقتی کسی از شما تشکر می‌کند هم همین را می‌گویید، یعنی «خواهش می‌کنم». در فنلاند «Mitä kuuluu?» سؤال واقعی است و معمولاً کوتاه و صادقانه جواب می‌دهند.,"When you hand something to someone, say ""Ole hyvä"" (here you go). It is also the reply to thanks (you're welcome). In Finland ""Mitä kuuluu?"" is a real question, usually answered briefly and honestly.",,
+u1-polite,gap,s1,kuuluu,شکل درست «kuuluu» با دو u در آخر است: Mitä kuuluu?,"The correct form is ""kuuluu"", with a double u at the end: Mitä kuuluu?",,kuulu|kuuluun|kiitos
+u1-polite,gap,s6,Ei,«Ei kiitos» یعنی نه، ممنون.,"""Ei kiitos"" means no, thank you.",,Ole|On|Minä
+u1-polite,gap,s3,hyvin,«hyvin» قید است، یعنی «خوب» به معنی «به‌خوبی». جواب «Mitä kuuluu?» می‌تواند Hyvää یا Ihan hyvin باشد.,"""hyvin"" is an adverb (well). Both Hyvää and Ihan hyvin answer ""Mitä kuuluu?"".",,hyvinä|anteeksi|moi
+u2-name,lesson,A1,Minä olen…,اسم من…,My name is…,,u2
+u2-name,goal,,,خودتان را معرفی کنید و اسم کسی را بپرسید.,Introduce yourself and ask someone’s name.,,
+u2-name,word,mina,minä,من,I,,pron
+u2-name,word,sina,sinä,تو,you,,pron
+u2-name,word,han,hän,او,he / she,,pron
+u2-name,word,olla,olla,بودن,to be,,verb
+u2-name,word,nimi,nimi,اسم,name,,noun
+u2-name,word,mika,mikä?,چه؟ چی؟,what?,,pron
+u2-name,word,kuka,kuka?,چه کسی؟,who?,,pron
+u2-name,word,hauska-tutustua,hauska tutustua,از آشنایی‌ات خوشحالم,nice to meet you,,phrase
+u2-name,sentence,s1,Minä olen Sara.,من سارا هستم.,I am Sara.,Mä oon Sara.,
+u2-name,sentence,s2,Mikä sinun nimesi on?,اسم تو چیست؟,What is your name?,Mikä sun nimi on?,
+u2-name,sentence,s3,Minun nimeni on Ali.,اسم من علی است.,My name is Ali.,Mun nimi on Ali.,
+u2-name,sentence,s4,Kuka hän on?,او کیست؟,Who is he / she?,Kuka se on?,
+u2-name,sentence,s5,Hän on Mari.,او ماری است.,She is Mari.,Se on Mari.,
+u2-name,sentence,s6,Hauska tutustua!,از آشنایی‌ات خوشحالم!,Nice to meet you!,,
+u2-name,grammar,g1,,فعل olla (بودن),The verb olla (to be),,
+u2-name,grammar_body,g1,,آخر فعل فنلاندی مثل فارسی با فاعل عوض می‌شود: «هستم، هستی، هست». برای همین ضمیر را می‌شود انداخت: «Olen Sara» یعنی «سارا هستم». «hän» هم برای مرد است و هم برای زن. در گفتار روزمره به‌جای hän اغلب «se» می‌گویند.,"Like in Persian, the verb ending changes with the subject, so the pronoun can be dropped: ""Olen Sara"" = ""I am Sara"". ""hän"" means both he and she; in everyday speech people often say ""se"" instead.",,
+u2-name,grammar_row,g1,minä olen,من هستم,I am,,
+u2-name,grammar_row,g1,sinä olet,تو هستی,you are,,
+u2-name,grammar_row,g1,hän on,او هست,he / she is,,
+u2-name,grammar_row,g1,me olemme,ما هستیم,we are,,
+u2-name,grammar_row,g1,te olette,شما هستید,you (pl.) are,,
+u2-name,grammar_row,g1,he ovat,آن‌ها هستند,they are,,
+u2-name,gap,s1,olen,با «minä» همیشه «olen» می‌آید: minä olen. olet مال sinä است و on مال hän.,"With ""minä"" the verb is always ""olen"". olet goes with sinä and on with hän.",,olet|on|ovat
+u2-name,gap,s5,on,با «hän» فعل «on» می‌آید: hän on.,"With ""hän"" the verb is ""on"": hän on.",,olen|olet|olemme
+u2-name,gap,s4,Kuka,برای پرسیدن درباره‌ی آدم «Kuka» (چه کسی) می‌گوییم. Mikä یعنی چه چیزی.,"Use ""Kuka"" (who) to ask about a person. Mikä means what.",,Kukka|Kenelle|Mihin
+u2-from,lesson,A1,Mistä sinä olet?,اهل کجایی؟,Where are you from?,,u2
+u2-from,goal,,,بگویید اهل کجا هستید و بپرسید دیگری اهل کجاست.,Say where you are from and ask where others are from.,,
+u2-from,word,mista,mistä?,از کجا؟,where from?,,adv
+u2-from,word,maa,maa,کشور,country,,noun
+u2-from,word,iran,Iran,ایران,Iran,,noun
+u2-from,word,afganistan,Afganistan,افغانستان,Afghanistan,,noun
+u2-from,word,suomi,Suomi,فنلاند,Finland,,noun
+u2-from,word,kotoisin,kotoisin,اهل (جایی),originally from,,adv
+u2-from,word,iranilainen,iranilainen,ایرانی,Iranian,,adj
+u2-from,word,suomalainen,suomalainen,فنلاندی,Finnish (person),,adj
+u2-from,sentence,s1,Mistä sinä olet?,تو اهل کجایی؟,Where are you from?,Mistä sä oot?,
+u2-from,sentence,s2,Minä olen Iranista.,من اهل ایرانم.,I am from Iran.,Mä oon Iranista.,
+u2-from,sentence,s3,Olen kotoisin Afganistanista.,اهل افغانستان هستم.,I am originally from Afghanistan.,,
+u2-from,sentence,s4,Minä olen iranilainen.,من ایرانی هستم.,I am Iranian.,Mä oon iranilainen.,
+u2-from,sentence,s5,Hän on suomalainen.,او فنلاندی است.,He / she is Finnish.,,
+u2-from,sentence,s6,Mikä maa?,کدام کشور؟,Which country?,,
+u2-from,grammar,g1,,«از جایی»: پسوند ‎-sta/-stä,"""From somewhere"": the ending -sta/-stä",,
+u2-from,grammar_body,g1,,فنلاندی به‌جای حرف اضافه‌ی «از»، به آخر اسم پسوند می‌چسباند: Iran ← Iranista (از ایران). اگر کلمه ä، ö یا y داشته باشد، ‎-stä می‌آید، وگرنه ‎-sta. اسم ملیت‌ها در فنلاندی با حرف کوچک نوشته می‌شود: iranilainen.,"Instead of a word for ""from"", Finnish adds an ending: Iran → Iranista (from Iran). Words with ä, ö or y take -stä, others -sta. Nationalities are written with a small letter: iranilainen.",,
+u2-from,grammar_row,g1,Iran → Iranista,از ایران,from Iran,,
+u2-from,grammar_row,g1,Afganistan → Afganistanista,از افغانستان,from Afghanistan,,
+u2-from,grammar_row,g1,Suomi → Suomesta,از فنلاند,from Finland,,
+u2-from,gap,s2,Iranista,برای «از ایران» به آخر کلمه ‎-sta اضافه می‌شود: Iranista. Iranissa یعنی در ایران.,"""From Iran"" takes -sta: Iranista. Iranissa means in Iran.",,Iran|Iraniin|Iranin
+u2-from,gap,s1,Mistä,«Mistä» یعنی از کجا و برای اهل کجا بودن به کار می‌رود. Missä یعنی کجا (محل).,"""Mistä"" means from where. Missä means where (location).",,Mihin|Mista|Mistään
+u2-from,gap,s5,suomalainen,برای ملیت صفت «suomalainen» می‌آید. Suomi اسم کشور است.,"Nationality uses the adjective ""suomalainen"". Suomi is the name of the country.",,Suomi|suomea|suomalaista
+u2-live,lesson,A1,Asun Helsingissä,کجا زندگی می‌کنی؟ چه زبانی بلدی؟,Where do you live? What do you speak?,,u2
+u2-live,goal,,,بگویید کجا زندگی می‌کنید و چه زبان‌هایی صحبت می‌کنید.,Say where you live and which languages you speak.,,
+u2-live,word,missa,missä?,کجا؟,where?,,adv
+u2-live,word,asua,asua,زندگی کردن، ساکن بودن,to live,,verb
+u2-live,word,puhua,puhua,صحبت کردن,to speak,,verb
+u2-live,word,suomi-kieli,suomi,زبان فنلاندی,Finnish (language),,noun
+u2-live,word,persia,persia,زبان فارسی,Persian (language),,noun
+u2-live,word,englanti,englanti,زبان انگلیسی,English (language),,noun
+u2-live,word,vahan,vähän,کمی,a little,,adv
+u2-live,word,ja,ja,و,and,,phrase
+u2-live,sentence,s1,Missä sinä asut?,کجا زندگی می‌کنی؟,Where do you live?,Missä sä asut?,
+u2-live,sentence,s2,Asun Helsingissä.,در هلسینکی زندگی می‌کنم.,I live in Helsinki.,Mä asun Stadissa.,
+u2-live,sentence,s3,Asun Espoossa.,در اسپو زندگی می‌کنم.,I live in Espoo.,,
+u2-live,sentence,s4,Puhutko suomea?,فنلاندی صحبت می‌کنی؟,Do you speak Finnish?,Puhuksä suomee?,
+u2-live,sentence,s5,Puhun vähän suomea.,کمی فنلاندی صحبت می‌کنم.,I speak a little Finnish.,Mä puhun vähän suomee.,
+u2-live,sentence,s6,Puhun persiaa ja englantia.,فارسی و انگلیسی صحبت می‌کنم.,I speak Persian and English.,,
+u2-live,grammar,g1,,پایان فعل: ‎-n برای «من»، ‎-t برای «تو»,"Verb endings: -n for ""I"", -t for ""you""",,
+u2-live,grammar_body,g1,,مثل «ـَم» و «ـی» در فارسی، فعل فنلاندی هم برای «من» ‎-n می‌گیرد و برای «تو» ‎-t: asun (زندگی می‌کنم)، asut (زندگی می‌کنی). برای سؤال بله/نه، ‎-ko یا ‎-kö به فعل می‌چسبد: Puhutko? (صحبت می‌کنی؟). برای «در شهری» هم پسوند ‎-ssa/-ssä می‌آید: Espoossa. شکل Helsingissä را فعلاً به‌عنوان یک عبارت حفظ کنید.,"Like Persian, verbs take an ending for the person: -n for ""I"", -t for ""you"": asun (I live), asut (you live). For a yes/no question add -ko/-kö to the verb: Puhutko? (Do you speak?). ""In a city"" takes -ssa/-ssä: Espoossa. Learn Helsingissä as a fixed phrase for now.",,
+u2-live,grammar_row,g1,asun – asut,زندگی می‌کنم – زندگی می‌کنی,I live – you live,,
+u2-live,grammar_row,g1,puhun – puhut,صحبت می‌کنم – صحبت می‌کنی,I speak – you speak,,
+u2-live,grammar_row,g1,puhutko?,صحبت می‌کنی؟,do you speak?,,
+u2-live,gap,s5,Puhun,برای «من» فعل با ‎-n تمام می‌شود: Puhun. Puhut مال «تو» است.,"For ""I"" the verb ends in -n: Puhun. Puhut is for ""you"".",,Puhua|Puhuun|Puhunut
+u2-live,gap,s1,asut,با «sinä» فعل با ‎-t تمام می‌شود: asut.,"With ""sinä"" the verb ends in -t: asut.",,asun|asua|asuu
+u2-live,gap,s3,Espoossa,برای «در شهری» ‎-ssa می‌آید: Espoossa. Espoosta یعنی از اسپو.,"""In a city"" takes -ssa: Espoossa. Espoosta means from Espoo.",,Espoo|Espoosta|Espooseen
+u3-numbers,lesson,A1,Numerot 0–10,عددهای ۰ تا ۱۰,Numbers 0–10,,u3
+u3-numbers,goal,,,عددهای ۰ تا ۱۰ را بگویید و شماره تلفن را رقم‌به‌رقم بخوانید.,Say the numbers 0–10 and read a phone number digit by digit.,,
+u3-numbers,word,nolla,nolla,صفر,zero,,num
+u3-numbers,word,yksi,yksi,یک,one,,num
+u3-numbers,word,kaksi,kaksi,دو,two,,num
+u3-numbers,word,kolme,kolme,سه,three,,num
+u3-numbers,word,nelja,neljä,چهار,four,,num
+u3-numbers,word,viisi,viisi,پنج,five,,num
+u3-numbers,word,kuusi,kuusi,شش,six,,num
+u3-numbers,word,seitseman,seitsemän,هفت,seven,,num
+u3-numbers,word,kahdeksan,kahdeksan,هشت,eight,,num
+u3-numbers,word,yhdeksan,yhdeksän,نه,nine,,num
+u3-numbers,word,kymmenen,kymmenen,ده,ten,,num
+u3-numbers,sentence,s1,"Yksi, kaksi, kolme.",یک، دو، سه.,"One, two, three.",,
+u3-numbers,sentence,s2,"Numero viisi, kiitos.",شماره‌ی پنج، لطفاً.,"Number five, please.",,
+u3-numbers,sentence,s3,Minulla on kaksi lasta.,دو بچه دارم.,I have two children.,Mul on kaks lasta.,
+u3-numbers,sentence,s4,Bussi numero seitsemän.,اتوبوس شماره‌ی هفت.,Bus number seven.,,
+u3-numbers,sentence,s5,"Nolla neljä nolla, yksi kaksi kolme.",صفر چهار صفر، یک دو سه.,"Zero four zero, one two three.",,
+u3-numbers,grammar,g1,,شماره تلفن رقم‌به‌رقم,"Phone numbers, digit by digit",,
+u3-numbers,grammar_body,g1,,در فنلاند شماره تلفن را معمولاً رقم‌به‌رقم می‌خوانند: ‎040 = nolla neljä nolla. در گفتار روزمره عددها کوتاه می‌شوند: yks، kaks، kuus، seittemän، kaheksan، yheksän.,"Finns usually read phone numbers digit by digit: 040 = nolla neljä nolla. In everyday speech numbers get shorter: yks, kaks, kuus, seittemän, kaheksan, yheksän.",,
+u3-numbers,grammar_row,g1,yksi → yks,یک (گفتاری),one (spoken),,
+u3-numbers,grammar_row,g1,kaksi → kaks,دو (گفتاری),two (spoken),,
+u3-numbers,grammar_row,g1,kahdeksan → kaheksan,هشت (گفتاری),eight (spoken),,
+u3-numbers,gap,s2,viisi,شکل نوشتاری «viisi» است. viis شکل گفتاری همین عدد است.,"The written form is ""viisi"". viis is the spoken form of the same number.",,visi|viisii|viiso
+u3-numbers,gap,s4,seitsemän,هفت به فنلاندی «seitsemän» است، با n در آخر.,"Seven is ""seitsemän"", with an n at the end.",,seitsemä|seitsämän|seitseman
+u3-numbers,gap,s1,kolme,ترتیب عددها: yksi (۱)، kaksi (۲)، kolme (۳).,"The numbers go yksi (1), kaksi (2), kolme (3).",,kolmen|kolmas|kolma
+u3-age,lesson,A1,Kuinka vanha?,عددهای بزرگ‌تر و سن,Bigger numbers and age,,u3
+u3-age,goal,,,عددهای ۱۱ تا ۱۰۰ را بسازید و سن‌تان را بگویید.,Build the numbers 11–100 and say your age.,,
+u3-age,word,yksitoista,yksitoista,یازده,eleven,,num
+u3-age,word,kaksitoista,kaksitoista,دوازده,twelve,,num
+u3-age,word,kaksikymmenta,kaksikymmentä,بیست,twenty,,num
+u3-age,word,kolmekymmenta,kolmekymmentä,سی,thirty,,num
+u3-age,word,sata,sata,صد,hundred,,num
+u3-age,word,vuosi,vuosi,سال,year,,noun
+u3-age,word,vanha,vanha,پیر، قدیمی (در سن: ساله),old,,adj
+u3-age,word,kuinka,kuinka?,چقدر؟ چطور؟,how?,,adv
+u3-age,sentence,s1,Kuinka vanha sinä olet?,چند سالته؟,How old are you?,Kuinka vanha sä oot?,
+u3-age,sentence,s2,Olen kolmekymmentäkaksi vuotta vanha.,سی‌ودو سالمه.,I am thirty-two years old.,,
+u3-age,sentence,s3,Olen 32-vuotias.,سی‌ودو ساله هستم.,I am 32.,,
+u3-age,sentence,s4,Poika on kaksitoista vuotta vanha.,پسر دوازده سالشه.,The boy is twelve years old.,,
+u3-age,sentence,s5,Sata euroa.,صد یورو.,A hundred euros.,,
+u3-age,grammar,g1,,ساختن عددها,Building numbers,,
+u3-age,grammar_body,g1,,۱۱ تا ۱۹: عدد + toista (yksitoista = ۱۱). دهگان‌ها: عدد + kymmentä (kaksikymmentä = ۲۰). بقیه را پشت هم می‌چسبانیم: ۲۵ = kaksikymmentäviisi. برای سن بعد از عدد «vuotta» می‌آید، نه «vuosi»: kaksi vuotta (دو سال).,"11–19: number + toista (yksitoista = 11). Tens: number + kymmentä (kaksikymmentä = 20). Then join them: 25 = kaksikymmentäviisi. After a number, ""year"" becomes ""vuotta"": kaksi vuotta (two years).",,
+u3-age,grammar_row,g1,yksitoista,۱۱,11,,
+u3-age,grammar_row,g1,kaksikymmentä,۲۰,20,,
+u3-age,grammar_row,g1,kaksikymmentäviisi,۲۵,25,,
+u3-age,grammar_row,g1,neljäkymmentä,۴۰,40,,
+u3-age,grammar_row,g1,sata,۱۰۰,100,,
+u3-age,gap,s1,vanha,سؤال سن این است: Kuinka vanha sinä olet? یعنی «چقدر پیر هستی؟».,"The age question is Kuinka vanha sinä olet? (literally ""how old are you"").",,vuosi|paljon|kuinka
+u3-age,gap,s4,vuotta,بعد از عدد، «vuosi» به «vuotta» تبدیل می‌شود: kaksitoista vuotta.,"After a number, vuosi becomes ""vuotta"": kaksitoista vuotta.",,vuosi|vuoden|vuonna
+u3-age,gap,s5,Sata,صد به فنلاندی «Sata» است. Satta غلط املایی است.,"A hundred is ""Sata"". Satta is a misspelling.",,Satta|Sataa|Saata
+u3-form,lesson,A1,Lomake,پر کردن فرم: اسم، تلفن، آدرس,"Filling in a form: name, phone, address",,u3
+u3-form,goal,,,به سؤال‌های یک فرم جواب بدهید: نام، نام خانوادگی، تلفن و آدرس.,"Answer form questions: first name, surname, phone and address.",,
+u3-form,word,etunimi,etunimi,نام کوچک,first name,,noun
+u3-form,word,sukunimi,sukunimi,نام خانوادگی,surname,,noun
+u3-form,word,puhelinnumero,puhelinnumero,شماره تلفن,phone number,,noun
+u3-form,word,osoite,osoite,آدرس,address,,noun
+u3-form,word,sahkoposti,sähköposti,ایمیل,email,,noun
+u3-form,word,lomake,lomake,فرم,form,,noun
+u3-form,word,kirjoittaa,kirjoittaa,نوشتن,to write,,verb
+u3-form,word,tassa,tässä,اینجا (همین‌جا),here,,adv
+u3-form,sentence,s1,Mikä on sinun sukunimesi?,نام خانوادگی‌ات چیست؟,What is your surname?,Mikä sun sukunimi on?,
+u3-form,sentence,s2,Sukunimeni on Ahmadi.,نام خانوادگی‌ام احمدی است.,My surname is Ahmadi.,,
+u3-form,sentence,s3,Mikä on puhelinnumerosi?,شماره تلفنت چند است؟,What is your phone number?,,
+u3-form,sentence,s4,Osoitteeni on Kotikatu 5.,آدرسم کوتیکاتو ۵ است.,My address is Kotikatu 5.,,
+u3-form,sentence,s5,"Kirjoita tähän, kiitos.",لطفاً اینجا بنویس.,Please write here.,,
+u3-form,sentence,s6,Tässä on lomake.,این فرم است (بفرمایید فرم).,Here is the form.,,
+u3-form,grammar,g1,,«ـَم» فنلاندی: پسوند ‎-ni,"""My"": the ending -ni",,
+u3-form,grammar_body,g1,,مثل «اسمم» در فارسی، فنلاندی هم «مال من» را با پسوند ‎-ni نشان می‌دهد: nimeni (اسمم)، osoitteeni (آدرسم). برای «مال تو» پسوند ‎-si می‌آید: nimesi (اسمت). در گفتار به‌جای این پسوندها می‌گویند «mun nimi» و «sun nimi».,"Finnish marks ""my"" with the ending -ni: nimeni (my name), osoitteeni (my address). ""Your"" is -si: nimesi. In speech people say ""mun nimi"" and ""sun nimi"" instead.",,
+u3-form,grammar_row,g1,nimi → nimeni,اسم ← اسمم,name → my name,,
+u3-form,grammar_row,g1,nimi → nimesi,اسم ← اسمت,name → your name,,
+u3-form,grammar_row,g1,osoite → osoitteeni,آدرس ← آدرسم,address → my address,,
+u3-form,gap,s2,Sukunimeni,«نام خانوادگی‌ام» با پسوند ‎-ni ساخته می‌شود: Sukunimeni. Sukunimesi یعنی نام خانوادگی‌ات.,"""My surname"" takes -ni: Sukunimeni. Sukunimesi means your surname.",,Sukunimen|Sukunimeä|Sukunimeen
+u3-form,gap,s3,puhelinnumerosi,در سؤال از طرف مقابل «‎-si» (مال تو) لازم است: puhelinnumerosi.,Asking about the other person needs -si (your): puhelinnumerosi.,,puhelinnumeron|puhelinnumeroa|puhelinnumerossa
+u3-form,gap,s6,lomake,بعد از «Tässä on» اسم به شکل ساده می‌آید: Tässä on lomake.,"After ""Tässä on"" the noun stays in its basic form: Tässä on lomake.",,lomakkeeseen|lomakkeen|lomakkeessa
+a1-01-greetings,lesson,A1,Tervehdykset,سلام و معرفی,Greetings and introductions,,
+a1-01-greetings,goal,,,سلام کنید، خودتان را معرفی کنید و بپرسید طرف اهل کجاست.,"Say hello, introduce yourself and ask where someone is from.",,
+a1-01-greetings,word,hei,hei,سلام,hi,,phrase
+a1-01-greetings,word,moi,moi,سلام (خودمانی),hi (casual),,phrase
+a1-01-greetings,word,huomenta,huomenta,صبح بخیر,good morning,,phrase
+a1-01-greetings,word,kiitos,kiitos,ممنون,thank you,,phrase
+a1-01-greetings,word,anteeksi,anteeksi,ببخشید,sorry / excuse me,,phrase
+a1-01-greetings,word,kylla,kyllä,بله,yes,,adv
+a1-01-greetings,word,ei,ei,نه,no,,adv
+a1-01-greetings,word,nimi,nimi,اسم,name,,noun
+a1-01-greetings,word,mina,minä,من,I,,pron
+a1-01-greetings,word,sina,sinä,تو,you,,pron
+a1-01-greetings,word,olla,olla,بودن,to be,,verb
+a1-01-greetings,word,mita-kuuluu,mitä kuuluu?,حالت چطوره؟,how are you?,,phrase
+a1-01-greetings,word,hauska-tutustua,hauska tutustua,از آشنایی‌ات خوشحالم,nice to meet you,,phrase
+a1-01-greetings,word,nahdaan,nähdään,می‌بینمت,see you,,phrase
+a1-01-greetings,sentence,s1,Hei! Minä olen Sara.,سلام! من سارا هستم.,Hi! I am Sara.,Moi! Mä oon Sara.,
+a1-01-greetings,sentence,s2,Mikä sinun nimesi on?,اسم تو چیست؟,What is your name?,Mikä sun nimi on?,
+a1-01-greetings,sentence,s3,Minun nimeni on Ali.,اسم من علی است.,My name is Ali.,Mun nimi on Ali.,
+a1-01-greetings,sentence,s4,Mistä sinä olet?,تو اهل کجایی؟,Where are you from?,Mistä sä oot?,
+a1-01-greetings,sentence,s5,Minä olen Iranista.,من اهل ایران هستم.,I am from Iran.,Mä oon Iranista.,
+a1-01-greetings,sentence,s6,"Mitä kuuluu? Hyvää, kiitos.",حالت چطوره؟ خوبم، ممنون.,"How are you? Good, thanks.",,
+a1-01-greetings,sentence,s7,Hauska tutustua!,از آشنایی‌ات خوشحالم!,Nice to meet you!,,
+a1-01-greetings,sentence,s8,Nähdään huomenna!,فردا می‌بینمت!,See you tomorrow!,,
+a1-01-greetings,grammar,g1,,فعل olla (بودن),The verb olla (to be),,
+a1-01-greetings,grammar_body,g1,,در فنلاندی فعل با فاعل صرف می‌شود. برای همین در زبان نوشتاری گاهی ضمیر را حذف می‌کنند: «Olen Sara» یعنی «سارا هستم». در گفتار روزمره شکل‌های کوتاه‌تر رایج است، مثل «mä oon» به‌جای «minä olen».,"Finnish verbs change with the subject, so the pronoun is often dropped in writing: ""Olen Sara"" means ""I am Sara"". In everyday speech, shorter forms are common, such as ""mä oon"" instead of ""minä olen"".",,
+a1-01-greetings,grammar_row,g1,minä olen,من هستم,I am,,
+a1-01-greetings,grammar_row,g1,sinä olet,تو هستی,you are,,
+a1-01-greetings,grammar_row,g1,hän on,او است,he/she is,,
+a1-01-greetings,grammar_row,g1,me olemme,ما هستیم,we are,,
+a1-01-greetings,grammar_row,g1,te olette,شما هستید,you (pl.) are,,
+a1-01-greetings,grammar_row,g1,he ovat,آن‌ها هستند,they are,,
+a1-01-greetings,grammar,g2,,اهل کجا؟ پسوند ‎-sta/-stä,Where from? The ending -sta/-stä,,
+a1-01-greetings,grammar_body,g2,,برای گفتن «از جایی» به آخر اسم ‎-sta یا ‎-stä اضافه می‌کنیم: Iran ← Iranista (از ایران). اینکه a بیاید یا ä به هماهنگی واکه‌ها بستگی دارد که در درس‌های بعد کامل توضیح می‌دهیم.,"To say ""from somewhere"", add -sta or -stä to the noun: Iran → Iranista (from Iran). Whether it is a or ä depends on vowel harmony, covered in a later lesson.",,
+a1-01-greetings,gap,s1,olen,با «minä» فعل «olen» می‌آید.,"With ""minä"" the verb is ""olen"".",,olet|on|ovat
+a1-01-greetings,gap,s4,olet,با «sinä» فعل «olet» می‌آید: Mistä sinä olet?,"With ""sinä"" the verb is ""olet"": Mistä sinä olet?",,olen|olemme|on
+a1-01-greetings,gap,s5,Iranista,برای «از ایران» ‎-sta اضافه می‌شود: Iranista.,"""From Iran"" takes -sta: Iranista.",,Iran|Iraniin|Iranin
+a1-01-greetings,gap,s6,kiitos,"جواب معمول «Hyvää, kiitos» است، یعنی خوبم، ممنون.","The usual answer is ""Hyvää, kiitos"": good, thanks.",,anteeksi|moi|ei
+a1-02-shop,lesson,A1,Kaupassa,در فروشگاه,At the shop,,u4
+a1-02-shop,goal,,,قیمت بپرسید، چیزی بخواهید و پرداخت کنید.,"Ask for prices, ask for things and pay.",,
+a1-02-shop,word,kauppa,kauppa,فروشگاه,shop,,noun
+a1-02-shop,word,maito,maito,شیر,milk,,noun
+a1-02-shop,word,leipa,leipä,نان,bread,,noun
+a1-02-shop,word,kahvi,kahvi,قهوه,coffee,,noun
+a1-02-shop,word,vesi,vesi,آب,water,,noun
+a1-02-shop,word,omena,omena,سیب,apple,,noun
+a1-02-shop,word,kassi,kassi,کیسه,bag,,noun
+a1-02-shop,word,kortti,kortti,کارت,card,,noun
+a1-02-shop,word,kateinen,käteinen,پول نقد,cash,,noun
+a1-02-shop,word,paljonko,paljonko?,چقدر؟,how much?,,phrase
+a1-02-shop,word,maksaa,maksaa,قیمت داشتن، پرداختن,"to cost, to pay",,verb
+a1-02-shop,word,haluta,haluta,خواستن,to want,,verb
+a1-02-shop,word,ole-hyva,ole hyvä,بفرمایید,here you go,,phrase
+a1-02-shop,word,hei-hei,hei hei,خداحافظ,bye,,phrase
+a1-02-shop,sentence,s1,Paljonko tämä maksaa?,این چقدر است؟,How much does this cost?,,
+a1-02-shop,sentence,s2,Se maksaa kaksi euroa.,دو یورو است.,It costs two euros.,,
+a1-02-shop,sentence,s3,"Haluan kahvin, kiitos.",یک قهوه می‌خواهم، ممنون.,"I'd like a coffee, please.",,
+a1-02-shop,sentence,s4,Maksan kortilla.,با کارت پرداخت می‌کنم.,I'll pay by card.,,
+a1-02-shop,sentence,s5,Tarvitsetko kassin?,کیسه لازم داری؟,Do you need a bag?,,
+a1-02-shop,sentence,s6,Ei kiitos.,نه، ممنون.,"No, thanks.",,
+a1-02-shop,sentence,s7,Missä on maito?,شیر کجاست؟,Where is the milk?,,
+a1-02-shop,sentence,s8,Ole hyvä!,بفرمایید!,Here you go!,,
+a1-02-shop,grammar,g1,,عددها و حالت partitiivi,Numbers and the partitive,,
+a1-02-shop,grammar_body,g1,,بعد از عددهای بزرگ‌تر از یک، اسم به حالت partitiivi می‌رود و معمولاً ‎-a یا ‎-ä می‌گیرد: yksi euro (یک یورو)، ولی kaksi euroa (دو یورو) و kolme omenaa (سه سیب).,"After numbers above one, the noun goes into the partitive case, usually ending in -a or -ä: yksi euro (one euro), but kaksi euroa (two euros) and kolme omenaa (three apples).",,
+a1-02-shop,grammar_row,g1,yksi,یک,one,,
+a1-02-shop,grammar_row,g1,kaksi,دو,two,,
+a1-02-shop,grammar_row,g1,kolme,سه,three,,
+a1-02-shop,grammar_row,g1,neljä,چهار,four,,
+a1-02-shop,grammar_row,g1,viisi,پنج,five,,
+a1-02-shop,grammar_row,g1,kuusi,شش,six,,
+a1-02-shop,grammar_row,g1,seitsemän,هفت,seven,,
+a1-02-shop,grammar_row,g1,kahdeksan,هشت,eight,,
+a1-02-shop,grammar_row,g1,yhdeksän,نه,nine,,
+a1-02-shop,grammar_row,g1,kymmenen,ده,ten,,
+a1-02-shop,grammar,g2,,با کارت: پسوند ‎-lla/-llä,By card: the ending -lla/-llä,,
+a1-02-shop,grammar_body,g2,,برای گفتن «با چیزی پرداخت کردن» پسوند ‎-lla یا ‎-llä می‌آید: kortti ← kortilla (با کارت)، käteinen ← käteisellä (نقدی). دقت کنید که tt در kortti به t تبدیل می‌شود؛ این «تغییر همخوان» است که بعداً مفصل یاد می‌گیرید.,"To say ""pay with something"", use -lla or -llä: kortti → kortilla (by card), käteinen → käteisellä (in cash). Note that tt in kortti becomes t: this is consonant gradation, covered later.",,
+a1-02-shop,gap,s2,euroa,بعد از عدد بیشتر از یک، اسم ‎-a می‌گیرد: kaksi euroa.,"After a number above one, the noun takes -a: kaksi euroa.",,euro|euron|eurolla
+a1-02-shop,gap,s4,kortilla,برای «با کارت» پسوند ‎-lla می‌آید: kortilla. tt به t تبدیل می‌شود.,"""By card"" takes -lla: kortilla. Note tt becomes t.",,kortti|korttia|kortista
+a1-02-shop,gap,s1,maksaa,در سؤال قیمت فعل «maksaa» (قیمت داشتن) می‌آید: Paljonko tämä maksaa?,"Asking a price uses ""maksaa"" (to cost): Paljonko tämä maksaa?",,haluan|olen|kiitos
+a1-02-shop,gap,s7,Missä,برای پرسیدن جای چیزی «Missä» (کجا) می‌آید. Mistä یعنی از کجا.,"Use ""Missä"" (where) to ask for a location. Mistä means from where.",,Missään|Mihin|Missa
+a1-03-pharmacy,lesson,A1,Apteekissa,در داروخانه,At the pharmacy,,u9
+a1-03-pharmacy,goal,,,بگویید چه مشکلی دارید، دارو بخواهید و بپرسید روزی چند بار باید مصرف کنید.,"Say what is wrong, ask for medicine and ask how often to take it.",,
+a1-03-pharmacy,word,apteekki,apteekki,داروخانه,pharmacy,,noun
+a1-03-pharmacy,word,laake,lääke,دارو,medicine,,noun
+a1-03-pharmacy,word,kipulaake,kipulääke,مسکن,painkiller,,noun
+a1-03-pharmacy,word,resepti,resepti,نسخه‌ی پزشک,prescription,,noun
+a1-03-pharmacy,word,tabletti,tabletti,قرص,tablet,,noun
+a1-03-pharmacy,word,paansarky,päänsärky,سردرد,headache,,noun
+a1-03-pharmacy,word,kuume,kuume,تب,fever,,noun
+a1-03-pharmacy,word,yska,yskä,سرفه,cough,,noun
+a1-03-pharmacy,word,flunssa,flunssa,سرماخوردگی,"a cold, flu",,noun
+a1-03-pharmacy,word,allergia,allergia,حساسیت,allergy,,noun
+a1-03-pharmacy,word,tarvita,tarvita,لازم داشتن,to need,,verb
+a1-03-pharmacy,word,ottaa,ottaa,برداشتن، مصرف کردن,to take,,verb
+a1-03-pharmacy,word,paivassa,päivässä,در روز,per day,,phrase
+a1-03-pharmacy,word,kertaa,kertaa,بار، دفعه,times,,phrase
+a1-03-pharmacy,sentence,s1,Minulla on päänsärky.,سرم درد می‌کند.,I have a headache.,Mul on päänsärky.,
+a1-03-pharmacy,sentence,s2,Tarvitsen kipulääkettä.,مسکن لازم دارم.,I need a painkiller.,Mä tarviin kipulääkettä.,
+a1-03-pharmacy,sentence,s3,Onko sinulla resepti?,نسخه داری؟,Do you have a prescription?,Onks sul reseptii?,
+a1-03-pharmacy,sentence,s4,"Ei, minulla ei ole reseptiä.",نه، نسخه ندارم.,"No, I don't have a prescription.","Ei, mul ei oo reseptii.",
+a1-03-pharmacy,sentence,s5,Onko sinulla allergioita?,به چیزی حساسیت داری؟,Do you have any allergies?,Onks sul allergioita?,
+a1-03-pharmacy,sentence,s6,Kuinka monta kertaa päivässä?,روزی چند بار؟,How many times a day?,,
+a1-03-pharmacy,sentence,s7,Ota yksi tabletti kolme kertaa päivässä.,روزی سه بار یک قرص بخور.,Take one tablet three times a day.,,
+a1-03-pharmacy,sentence,s8,Lapsellani on kuumetta.,بچه‌ام تب دارد.,My child has a fever.,Mun lapsel on kuumetta.,
+a1-03-pharmacy,grammar,g1,,«دارم» در فنلاندی: minulla on,"""I have"" in Finnish: minulla on",,
+a1-03-pharmacy,grammar_body,g1,,فنلاندی فعل «داشتن» ندارد. به‌جایش می‌گوید «پیش من هست»: Minulla on päänsärky یعنی سردرد دارم. منفی‌اش Minulla ei ole است. در گفتار روزمره minulla کوتاه می‌شود و mul می‌شود.,"Finnish has no verb ""to have"". It says ""at me is"": Minulla on päänsärky means I have a headache. The negative is Minulla ei ole. In everyday speech minulla becomes mul.",,
+a1-03-pharmacy,grammar_row,g1,minulla on,من دارم,I have,,
+a1-03-pharmacy,grammar_row,g1,sinulla on,تو داری,you have,,
+a1-03-pharmacy,grammar_row,g1,hänellä on,او دارد,he/she has,,
+a1-03-pharmacy,grammar_row,g1,minulla ei ole,من ندارم,I don't have,,
+a1-03-pharmacy,gap,s1,Minulla,برای «دارم» می‌گوییم «Minulla on»، یعنی «پیش من هست».,"""I have"" is ""Minulla on"", literally ""at me is"".",,Minä|Minun|Minusta
+a1-03-pharmacy,gap,s2,Tarvitsen,برای «من» فعل با ‎-n تمام می‌شود: Tarvitsen.,"For ""I"" the verb ends in -n: Tarvitsen.",,Tarvita|Tarvitsenut|Tarvitseva
+a1-03-pharmacy,gap,s6,päivässä,«در روز» با ‎-ssä ساخته می‌شود: päivässä.,"""Per day"" takes -ssä: päivässä.",,päivä|päivää|päivästä
+a1-03-pharmacy,gap,s4,ole,منفی «minulla on» این است: minulla ei ole. بعد از ei، on به ole تبدیل می‌شود.,"The negative of ""minulla on"" is ""minulla ei ole"": after ei, on becomes ole.",,on|olen|ovat
