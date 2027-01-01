@@ -22,6 +22,8 @@ type ChatBody = {
   task: string;
   /** Words the learner got wrong before; the persona should give chances to use them. */
   weakWords?: string[];
+  /** Finnish words the learner has been taught so far. When given, the persona sticks to them. */
+  vocab?: string[];
   history: Turn[];
 };
 
@@ -74,6 +76,11 @@ function chatSystem(b: ChatBody) {
     "The learner's task: " + b.task,
     b.weakWords?.length
       ? 'The learner made mistakes with these words in an earlier visit. Naturally give them chances to use them again: ' + b.weakWords.join(', ')
+      : '',
+    b.vocab?.length
+      ? 'The learner is an absolute beginner and has only learned these words so far: ' +
+        b.vocab.slice(0, 300).join(', ') +
+        '. Build your sentences from these words and their simple forms, plus names, numbers and "kiitos". Keep every sentence to at most 6 words. If you must use a new word, use only one and make its meaning obvious.'
       : '',
     '',
     'Rules for reply_fi:',

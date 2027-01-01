@@ -3,7 +3,8 @@ import type { Translated } from './types';
 /** A real-life situation: a short lesson, an AI role-play and a real-world mission. */
 export type Scenario = {
   id: string;
-  lessonId: string;
+  /** Optional lesson taught right before the conversation (older, stand-alone situations). */
+  lessonId?: string;
   emoji: string;
   titleFi: string;
   title: Translated;
@@ -21,6 +22,75 @@ export type Scenario = {
 };
 
 export const scenarios: Scenario[] = [
+  {
+    id: 'neighbour',
+    emoji: '🏠',
+    titleFi: 'Naapuri',
+    title: { fa: 'سلام به همسایه', en: 'Saying hi to the neighbour' },
+    persona: {
+      name: 'Matti',
+      role: { fa: 'همسایه', en: 'Neighbour' },
+      brief:
+        'You are Matti, a friendly older Finnish man who lives next door. You meet the learner in the stairwell of your apartment building in the morning. ' +
+        'Greet them, ask how they are, answer when they ask you, maybe mention the weather very simply (for example "Tänään on kylmä!"), thank them and say goodbye.',
+      opening: { fi: 'Huomenta!', tr: { fa: 'صبح بخیر!', en: 'Good morning!' } },
+    },
+    task: {
+      fa: 'به همسایه سلام کن، حالش را بپرس، به سؤالش جواب بده و خداحافظی کن.',
+      en: 'Greet your neighbour, ask how they are, answer their question and say goodbye.',
+    },
+    missions: [
+      { level: 'easy', text: { fa: 'امروز به یک نفر در فروشگاه یا اتوبوس بگو «Hei!» یا «Kiitos!»', en: 'Today say "Hei!" or "Kiitos!" to someone in a shop or on the bus.' } },
+      { level: 'medium', text: { fa: 'به همسایه‌ات «Huomenta!» یا «Iltaa!» بگو.', en: 'Say "Huomenta!" or "Iltaa!" to a neighbour.' } },
+      { level: 'hard', text: { fa: 'از یک نفر بپرس «Mitä kuuluu?» و جوابش را گوش بده.', en: 'Ask someone "Mitä kuuluu?" and listen to the answer.' } },
+    ],
+  },
+  {
+    id: 'classroom',
+    emoji: '🏫',
+    titleFi: 'Suomen kurssi',
+    title: { fa: 'آشنایی در کلاس زبان', en: 'Meeting people in Finnish class' },
+    persona: {
+      name: 'Anna',
+      role: { fa: 'معلم کلاس زبان', en: 'Finnish teacher' },
+      brief:
+        'You are Anna, a warm Finnish teacher on the first day of a Finnish course for immigrants. Get to know the learner: ' +
+        'ask their name, where they are from, where they live (city), and which languages they speak. Tell them one or two things about yourself too (you are from Tampere, you live in Helsinki).',
+      opening: { fi: 'Hei! Minä olen Anna. Tervetuloa kurssille!', tr: { fa: 'سلام! من آنا هستم. به کلاس خوش اومدی!', en: 'Hi! I am Anna. Welcome to the course!' } },
+    },
+    task: {
+      fa: 'خودت را معرفی کن: اسم، اهل کجا، کجا زندگی می‌کنی و چه زبان‌هایی بلدی.',
+      en: 'Introduce yourself: your name, where you are from, where you live and which languages you speak.',
+    },
+    missions: [
+      { level: 'easy', text: { fa: 'جمله‌ی «Minä olen …» را با اسم خودت بلند بگو و ضبط کن.', en: 'Say "Minä olen …" with your name out loud and record it.' } },
+      { level: 'medium', text: { fa: 'به یک فنلاندی بگو «Puhun vähän suomea.»', en: 'Tell a Finn "Puhun vähän suomea."' } },
+      { level: 'hard', text: { fa: 'خودت را به فنلاندی به یک نفر معرفی کن: اسم، کشور و شهر.', en: 'Introduce yourself in Finnish to someone: name, country and city.' } },
+    ],
+  },
+  {
+    id: 'reception',
+    emoji: '📋',
+    titleFi: 'Vastaanotossa',
+    title: { fa: 'پر کردن فرم با منشی', en: 'Filling in a form at reception' },
+    persona: {
+      name: 'Sanna',
+      role: { fa: 'منشی پذیرش', en: 'Receptionist' },
+      brief:
+        'You are Sanna, a receptionist at a health centre (terveysasema) filling in a registration form for a new patient. ' +
+        'Ask one thing at a time: first name, surname, age, phone number, address. Repeat numbers back to check them. If something is unclear, ask again kindly. Finish with "Kiitos, valmista!"',
+      opening: { fi: 'Hei! Täytetään lomake. Mikä on sinun etunimesi?', tr: { fa: 'سلام! بیا فرم رو پر کنیم. نام کوچکت چیه؟', en: "Hi! Let's fill in the form. What is your first name?" } },
+    },
+    task: {
+      fa: 'به سؤال‌های منشی جواب بده: نام، نام خانوادگی، سن، شماره تلفن و آدرس.',
+      en: 'Answer the receptionist: first name, surname, age, phone number and address.',
+    },
+    missions: [
+      { level: 'easy', text: { fa: 'شماره تلفن خودت را به فنلاندی بلند بخوان.', en: 'Read your own phone number out loud in Finnish.' } },
+      { level: 'medium', text: { fa: 'سنت و سن یکی از اعضای خانواده‌ات را به فنلاندی بگو.', en: 'Say your age and a family member’s age in Finnish.' } },
+      { level: 'hard', text: { fa: 'یک فرم واقعی فنلاندی (مثلاً کتابخانه) را خودت پر کن.', en: 'Fill in a real Finnish form yourself (e.g. a library card).' } },
+    ],
+  },
   {
     id: 'pharmacy',
     lessonId: 'a1-03-pharmacy',

@@ -37,6 +37,7 @@ export const chat = (args: {
   persona: { name: string; brief: string; opening: string };
   task: string;
   weakWords: string[];
+  vocab?: string[];
   history: Turn[];
 }) => post<ChatReply>({ mode: 'chat', ...args });
 

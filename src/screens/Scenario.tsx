@@ -6,15 +6,15 @@ import type { Lang } from '../content/types';
 import type { AppState } from '../lib/store';
 
 const L = {
-  step1: { fa: '۱. درس کوتاه', en: '1. Short lesson' },
+  step1: { fa: 'درس کوتاه', en: 'Short lesson' },
   step1Body: { fa: 'لغت‌ها و جمله‌های این موقعیت را یاد بگیر.', en: 'Learn the words and sentences for this situation.' },
-  step2: { fa: '۲. گفت‌وگو با هوش مصنوعی', en: '2. Talk with AI' },
+  step2: { fa: '🤖 گفت‌وگو با هوش مصنوعی', en: '🤖 Talk with AI' },
   step2Body: {
     fa: 'با {name} ({role}) حرف بزن. با صدا یا تایپ جواب بده. اشتباه‌هایت خودکار به مرور اضافه می‌شوند.',
     en: 'Talk with {name} ({role}). Answer by voice or typing. Your mistakes go to your review automatically.',
   },
   yourTask: { fa: 'کار تو:', en: 'Your task:' },
-  step3: { fa: '۳. مأموریت در دنیای واقعی', en: '3. Real-world mission' },
+  step3: { fa: '🌍 مأموریت در دنیای واقعی', en: '🌍 Real-world mission' },
   step3Body: { fa: 'یکی را انتخاب کن و وقتی انجامش دادی علامت بزن.', en: 'Pick one and tick it when you have done it.' },
   openLesson: { fa: 'شروع درس', en: 'Start lesson' },
   talk: { fa: 'شروع گفت‌وگو', en: 'Start conversation' },
@@ -46,8 +46,8 @@ export function ScenarioScreen({
   onTalk: () => void;
   onMission: (level: string) => void;
 }) {
-  const lesson = lessonById(scenario.lessonId);
-  const lessonDone = state.completedLessons.includes(scenario.lessonId);
+  const lesson = scenario.lessonId ? lessonById(scenario.lessonId) : undefined;
+  const lessonDone = !!scenario.lessonId && state.completedLessons.includes(scenario.lessonId);
   const talks = state.talks[scenario.id] ?? 0;
   const fill = (s: string) => s.replace('{name}', scenario.persona.name).replace('{role}', scenario.persona.role[lang]);
 
@@ -57,14 +57,16 @@ export function ScenarioScreen({
       <Page>
         <Fi style={[styles.h1, { textAlign: 'center' }]}>{scenario.titleFi}</Fi>
 
+        {lesson && (
         <Card style={lessonDone ? { borderColor: colors.good } : undefined}>
           <View style={[styles.row, { justifyContent: 'space-between' }]}>
             <Text style={styles.h2}>{L.step1[lang]}</Text>
             {lessonDone && <Text style={[styles.muted, { color: colors.good }]}>✓ {L.done[lang]}</Text>}
           </View>
           <Text style={styles.body}>{L.step1Body[lang]}</Text>
-          {lesson && <Btn label={L.openLesson[lang]} kind={lessonDone ? 'secondary' : 'primary'} onPress={onLesson} />}
+          <Btn label={L.openLesson[lang]} kind={lessonDone ? 'secondary' : 'primary'} onPress={onLesson} />
         </Card>
+        )}
 
         <Card style={talks > 0 ? { borderColor: colors.good } : undefined}>
           <View style={[styles.row, { justifyContent: 'space-between' }]}>
@@ -76,7 +78,7 @@ export function ScenarioScreen({
             {L.yourTask[lang]} <Text style={{ fontWeight: '400' }}>{scenario.task[lang]}</Text>
           </Text>
           {(state.weakWords[scenario.id]?.length ?? 0) > 0 && <Text style={styles.muted}>🧠 {fill(L.returning[lang])}</Text>}
-          <Btn label={talks > 0 ? L.talkAgain[lang] : L.talk[lang]} kind={lessonDone || talks > 0 ? 'primary' : 'secondary'} onPress={onTalk} />
+          <Btn label={talks > 0 ? L.talkAgain[lang] : L.talk[lang]} kind={!lesson || lessonDone || talks > 0 ? 'primary' : 'secondary'} onPress={onTalk} />
         </Card>
 
         <Card>

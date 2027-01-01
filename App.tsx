@@ -24,12 +24,15 @@ import { Review } from './src/screens/Review';
 import { Roleplay } from './src/screens/Roleplay';
 import { ScenarioScreen } from './src/screens/Scenario';
 import { scenarioById } from './src/content/scenarios';
+import { unitById, unitOfScenario, vocabUpTo, allUnits } from './src/content/curriculum';
+import { UnitScreen } from './src/screens/Unit';
 
 type Route =
   | { name: 'home' }
   | { name: 'lesson'; id: string }
   | { name: 'practice'; id: string }
   | { name: 'review' }
+  | { name: 'unit'; uid: string }
   | { name: 'scenario'; sid: string }
   | { name: 'roleplay'; sid: string };
 
@@ -85,16 +88,38 @@ export default function App() {
   const lang: Lang = state.lang;
   const lesson = 'id' in route ? lessonById(route.id) : undefined;
   const scenario = 'sid' in route ? scenarioById(route.sid) : undefined;
+  const unit = 'uid' in route ? unitById(route.uid) : undefined;
+  // Where "back" goes from a lesson or situation: the unit it belongs to, else home.
+  const homeOrUnit = (uid?: string): Route => (uid ? { name: 'unit', uid } : { name: 'home' });
+  const unitOfLesson = (id: string) => allUnits.find((u) => u.lessonIds.includes(id))?.id;
 
   let screen;
-  if (route.name === 'scenario' && scenario) {
+  if (route.name === 'unit' && unit) {
+    screen = (
+      <UnitScreen
+        unit={unit}
+        state={state}
+        lang={lang}
+        onBack={() => setRoute({ name: 'home' })}
+        onLesson={(id) => {
+          track('lesson_opened', { lesson: id, unit: unit.id });
+          setRoute({ name: 'lesson', id });
+        }}
+        onScenario={(sid) => {
+          track('scenario_opened', { scenario: sid });
+          setRoute({ name: 'scenario', sid });
+        }}
+      />
+    );
+  } else if (route.name === 'scenario' && scenario) {
     screen = (
       <ScenarioScreen
         scenario={scenario}
         state={state}
         lang={lang}
-        onBack={() => setRoute({ name: 'home' })}
+        onBack={() => setRoute(homeOrUnit(unitOfScenario(scenario.id)?.id))}
         onLesson={() => {
+          if (!scenario.lessonId) return;
           track('lesson_opened', { lesson: scenario.lessonId, from: 'scenario' });
           setRoute({ name: 'lesson', id: scenario.lessonId });
         }}
@@ -112,6 +137,10 @@ export default function App() {
         scenario={scenario}
         lang={lang}
         weakWords={state.weakWords[scenario.id] ?? []}
+        vocab={(() => {
+          const u = unitOfScenario(scenario.id);
+          return u ? vocabUpTo(u.id) : undefined;
+        })()}
         onBack={() => setRoute({ name: 'scenario', sid: scenario.id })}
         onFinish={(cards, weak) => update((s) => markActive(addAiCards(s, scenario.id, cards, weak)))}
       />
@@ -121,7 +150,7 @@ export default function App() {
       <LessonIntro
         lesson={lesson}
         lang={lang}
-        onBack={() => setRoute({ name: 'home' })}
+        onBack={() => setRoute(homeOrUnit(unitOfLesson(lesson.id)))}
         onStart={() => {
           track('practice_started', { lesson: lesson.id });
           setRoute({ name: 'practice', id: lesson.id });
@@ -150,7 +179,7 @@ export default function App() {
               ),
             ),
           );
-          setRoute({ name: 'home' });
+          setRoute(homeOrUnit(unitOfLesson(lesson.id)));
         }}
       />
     );
@@ -167,19 +196,19 @@ export default function App() {
     screen = (
       <Home
         state={state}
-        onOpenLesson={(id) => {
-          track('lesson_opened', { lesson: id });
-          setRoute({ name: 'lesson', id });
+        onOpenUnit={(uid) => {
+          track('unit_opened', { unit: uid });
+          setRoute({ name: 'unit', uid });
+        }}
+        onUnlock={(uid) => {
+          track('unit_unlocked', { unit: uid });
+          update((s) => ({ ...s, unlockedUnits: [...s.unlockedUnits, uid] }));
         }}
         onReview={() => {
           track('review_started');
           setRoute({ name: 'review' });
         }}
         onSetLang={(l) => update((s) => ({ ...s, lang: l }))}
-        onOpenScenario={(sid) => {
-          track('scenario_opened', { scenario: sid });
-          setRoute({ name: 'scenario', sid });
-        }}
       />
     );
   }

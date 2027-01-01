@@ -28,7 +28,7 @@ export function Review({
   onBack: () => void;
 }) {
   // Freeze the list of cards when the session starts.
-  const keys = useMemo(() => dueKeys(state).slice(0, 20), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const keys = useMemo(() => dueKeys(state).filter((k) => findCard(state, k, lang)).slice(0, 20), []); // eslint-disable-line react-hooks/exhaustive-deps
   const [i, setI] = useState(0);
   const [shown, setShown] = useState(false);
 

@@ -1,3 +1,4 @@
+import { a11Lessons } from './a1-1';
 import type { Lesson } from './types';
 
 /**
@@ -201,4 +202,7 @@ export const lessons: Lesson[] = [
   },
 ];
 
-export const lessonById = (id: string) => lessons.find((l) => l.id === id);
+/** All lessons, including the older pilot lessons (kept so existing review cards still resolve). */
+export const allLessons: Lesson[] = [...a11Lessons, ...lessons];
+
+export const lessonById = (id: string) => allLessons.find((l) => l.id === id);

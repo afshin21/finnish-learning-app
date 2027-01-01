@@ -20,6 +20,8 @@ export type AppState = {
   missionsDone: string[];
   /** Finished AI conversations per scenario. */
   talks: Record<string, number>;
+  /** Units opened early with "I already know this". */
+  unlockedUnits: string[];
 };
 
 const scheduler = fsrs({ enable_fuzz: true });
@@ -37,6 +39,7 @@ export const initialState = (): AppState => ({
   weakWords: {},
   missionsDone: [],
   talks: {},
+  unlockedUnits: [],
 });
 
 const reviveCard = (c: Card): Card => ({
@@ -129,4 +132,10 @@ export function addAiCards(
   const weakWords = { ...s.weakWords, [scenarioId]: Array.from(new Set([...weak, ...prevWeak])).slice(0, 12) };
   const talks = { ...s.talks, [scenarioId]: (s.talks[scenarioId] ?? 0) + 1 };
   return addCards({ ...s, customCards, weakWords, talks }, keys);
+}
+
+/** Cards the learner has seen, and cards FSRS expects them to remember for 3+ weeks. */
+export function wordStats(s: AppState): { seen: number; learned: number } {
+  const cards = Object.values(s.srs);
+  return { seen: cards.length, learned: cards.filter((c) => c.stability >= 21).length };
 }

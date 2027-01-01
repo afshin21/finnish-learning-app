@@ -48,12 +48,14 @@ export function Roleplay({
   scenario,
   lang,
   weakWords,
+  vocab,
   onBack,
   onFinish,
 }: {
   scenario: Scenario;
   lang: Lang;
   weakWords: string[];
+  vocab?: string[];
   onBack: () => void;
   onFinish: (cards: { fi: string; tr: string }[], weak: string[]) => void;
 }) {
@@ -95,6 +97,7 @@ export function Roleplay({
         persona: { name: p.name, brief: p.brief, opening: p.opening.fi },
         task: scenario.task.en,
         weakWords,
+        vocab,
         history: history(next),
       });
       const withFix = next.map((m, i) => (i === next.length - 1 && m.role === 'user' ? { ...m, correction: r.correction } : m));
