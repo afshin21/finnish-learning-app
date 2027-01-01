@@ -161,9 +161,9 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s2",
         "answer": "huomenta",
         "distractors": [
-          "iltaa",
-          "päivää",
-          "kiitos"
+          "kiitos",
+          "moi",
+          "hei"
         ],
         "explain": {
           "fa": "«huomenta» یعنی صبح. iltaa برای عصر است و päivää برای روز.",
@@ -174,8 +174,8 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s4",
         "answer": "iltaa",
         "distractors": [
-          "huomenta",
-          "hei",
+          "kiitos",
+          "anteeksi",
           "moi"
         ],
         "explain": {
@@ -187,13 +187,13 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s5",
         "answer": "Kiitos",
         "distractors": [
-          "Moi",
-          "Hyvää",
-          "Nähdään"
+          "Kiito",
+          "Kitos",
+          "Kiitoss"
         ],
         "explain": {
-          "fa": "«Kiitos» یعنی ممنون. moi سلام است، Hyvää تنها معنی کامل ندارد و Nähdään یعنی می‌بینمت.",
-          "en": "\"Kiitos\" means thanks. Moi is hi, Hyvää alone is incomplete and Nähdään means see you."
+          "fa": "«Kiitos» یعنی ممنون و با دو i و یک s نوشته می‌شود.",
+          "en": "\"Kiitos\" means thanks. It is spelled with a double i and one s."
         }
       }
     ]
@@ -413,9 +413,9 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s5",
         "answer": "Tuuli",
         "distractors": [
-          "Tuli",
-          "Tulli",
-          "Tuulli"
+          "Tuulli",
+          "Tuuly",
+          "Tuulii"
         ],
         "explain": {
           "fa": "«Tuuli» با uu کشیده یعنی باد. Tuli با u کوتاه یعنی آتش.",
@@ -605,22 +605,22 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s6",
         "answer": "Ei",
         "distractors": [
-          "Kyllä",
           "Ole",
-          "Moi"
+          "On",
+          "Minä"
         ],
         "explain": {
-          "fa": "«Ei kiitos» یعنی نه، ممنون. Kyllä یعنی بله.",
-          "en": "\"Ei kiitos\" means no, thank you. Kyllä means yes."
+          "fa": "«Ei kiitos» یعنی نه، ممنون.",
+          "en": "\"Ei kiitos\" means no, thank you."
         }
       },
       {
         "sentenceId": "s3",
         "answer": "hyvin",
         "distractors": [
-          "hyvää",
-          "hyvä",
-          "paljon"
+          "hyvinä",
+          "anteeksi",
+          "moi"
         ],
         "explain": {
           "fa": "«hyvin» قید است، یعنی «خوب» به معنی «به‌خوبی». جواب «Mitä kuuluu?» می‌تواند Hyvää یا Ihan hyvin باشد.",
@@ -857,9 +857,9 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s4",
         "answer": "Kuka",
         "distractors": [
-          "Mikä",
-          "Mistä",
-          "Missä"
+          "Kukka",
+          "Kenelle",
+          "Mihin"
         ],
         "explain": {
           "fa": "برای پرسیدن درباره‌ی آدم «Kuka» (چه کسی) می‌گوییم. Mikä یعنی چه چیزی.",
@@ -1048,8 +1048,8 @@ export const sheetLessons: Lesson[] = [
         "answer": "Iranista",
         "distractors": [
           "Iran",
-          "Iranissa",
-          "Iraniin"
+          "Iraniin",
+          "Iranin"
         ],
         "explain": {
           "fa": "برای «از ایران» به آخر کلمه ‎-sta اضافه می‌شود: Iranista. Iranissa یعنی در ایران.",
@@ -1060,9 +1060,9 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s1",
         "answer": "Mistä",
         "distractors": [
-          "Missä",
-          "Mikä",
-          "Kuka"
+          "Mihin",
+          "Mista",
+          "Mistään"
         ],
         "explain": {
           "fa": "«Mistä» یعنی از کجا و برای اهل کجا بودن به کار می‌رود. Missä یعنی کجا (محل).",
@@ -1074,8 +1074,8 @@ export const sheetLessons: Lesson[] = [
         "answer": "suomalainen",
         "distractors": [
           "Suomi",
-          "Suomesta",
-          "suomea"
+          "suomea",
+          "suomalaista"
         ],
         "explain": {
           "fa": "برای ملیت صفت «suomalainen» می‌آید. Suomi اسم کشور است.",
@@ -1264,9 +1264,9 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s5",
         "answer": "Puhun",
         "distractors": [
-          "Puhut",
           "Puhua",
-          "Puhutko"
+          "Puhuun",
+          "Puhunut"
         ],
         "explain": {
           "fa": "برای «من» فعل با ‎-n تمام می‌شود: Puhun. Puhut مال «تو» است.",
@@ -1497,9 +1497,9 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s2",
         "answer": "viisi",
         "distractors": [
-          "viis",
-          "kuusi",
-          "yksi"
+          "visi",
+          "viisii",
+          "viiso"
         ],
         "explain": {
           "fa": "شکل نوشتاری «viisi» است. viis شکل گفتاری همین عدد است.",
@@ -1511,8 +1511,8 @@ export const sheetLessons: Lesson[] = [
         "answer": "seitsemän",
         "distractors": [
           "seitsemä",
-          "kahdeksan",
-          "yhdeksän"
+          "seitsämän",
+          "seitseman"
         ],
         "explain": {
           "fa": "هفت به فنلاندی «seitsemän» است، با n در آخر.",
@@ -1524,8 +1524,8 @@ export const sheetLessons: Lesson[] = [
         "answer": "kolme",
         "distractors": [
           "kolmen",
-          "neljä",
-          "nolla"
+          "kolmas",
+          "kolma"
         ],
         "explain": {
           "fa": "ترتیب عددها: yksi (۱)، kaksi (۲)، kolme (۳).",
@@ -1743,9 +1743,9 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s5",
         "answer": "Sata",
         "distractors": [
-          "Kymmenen",
           "Satta",
-          "Sataa"
+          "Sataa",
+          "Saata"
         ],
         "explain": {
           "fa": "صد به فنلاندی «Sata» است. Satta غلط املایی است.",
@@ -1931,9 +1931,9 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s2",
         "answer": "Sukunimeni",
         "distractors": [
-          "Sukunimi",
-          "Sukunimesi",
-          "Etunimi"
+          "Sukunimen",
+          "Sukunimeä",
+          "Sukunimeen"
         ],
         "explain": {
           "fa": "«نام خانوادگی‌ام» با پسوند ‎-ni ساخته می‌شود: Sukunimeni. Sukunimesi یعنی نام خانوادگی‌ات.",
@@ -1944,9 +1944,9 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s3",
         "answer": "puhelinnumerosi",
         "distractors": [
-          "puhelinnumeroni",
-          "puhelinnumero",
-          "osoitteesi"
+          "puhelinnumeron",
+          "puhelinnumeroa",
+          "puhelinnumerossa"
         ],
         "explain": {
           "fa": "در سؤال از طرف مقابل «‎-si» (مال تو) لازم است: puhelinnumerosi.",
@@ -1957,9 +1957,9 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s6",
         "answer": "lomake",
         "distractors": [
-          "lomaketta",
-          "osoite",
-          "nimi"
+          "lomakkeeseen",
+          "lomakkeen",
+          "lomakkeessa"
         ],
         "explain": {
           "fa": "بعد از «Tässä on» اسم به شکل ساده می‌آید: Tässä on lomake.",
@@ -2278,7 +2278,7 @@ export const sheetLessons: Lesson[] = [
         "distractors": [
           "Iran",
           "Iraniin",
-          "Iranissa"
+          "Iranin"
         ],
         "explain": {
           "fa": "برای «از ایران» ‎-sta اضافه می‌شود: Iranista.",
@@ -2644,9 +2644,9 @@ export const sheetLessons: Lesson[] = [
         "sentenceId": "s7",
         "answer": "Missä",
         "distractors": [
-          "Mistä",
-          "Mikä",
-          "Paljonko"
+          "Missään",
+          "Mihin",
+          "Missa"
         ],
         "explain": {
           "fa": "برای پرسیدن جای چیزی «Missä» (کجا) می‌آید. Mistä یعنی از کجا.",
@@ -2928,8 +2928,8 @@ export const sheetLessons: Lesson[] = [
         "answer": "Tarvitsen",
         "distractors": [
           "Tarvita",
-          "Tarvitset",
-          "Tarvitsee"
+          "Tarvitsenut",
+          "Tarvitseva"
         ],
         "explain": {
           "fa": "برای «من» فعل با ‎-n تمام می‌شود: Tarvitsen.",
